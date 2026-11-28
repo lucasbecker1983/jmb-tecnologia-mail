@@ -13,10 +13,10 @@ import { Label } from "@/components/ui/label";
 import { createJmapApiKey } from "./utils";
 import { buildSignInQrPayload } from "./sign-in-qr-utils";
 
-/** Upper bound `POST /api/api-keys` places on `mailboxIds`. */
 /** Servidor IMAP (ponte JMAP→IMAP, pasta imap-bridge/). */
 const IMAP_HOST = "imap.jmbtecnologia.com.br";
 
+/** Upper bound `POST /api/api-keys` places on `mailboxIds`. */
 const MAX_KEY_MAILBOXES = 30;
 
 /**

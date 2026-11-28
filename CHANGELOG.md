@@ -3,6 +3,16 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.11.28-1
+
+- **IMAP para todas as contas.** Nova ponte IMAP (`imap-bridge/`): um servidor Node.js que traduz IMAP em JMAP, já que o Cloudflare Workers não aceita conexões IMAP. Gmail (app do celular), Outlook, Apple Mail, Thunderbird e outros leem a caixa por `imap.jmbtecnologia.com.br`, porta 993 (SSL/TLS) ou 143 (STARTTLS), com o e-mail e uma **senha de aplicativo**. Serve todos os domínios do sistema.
+- A ponte não guarda e-mails: só UIDs estáveis, UIDVALIDITY e flags locais (SQLite). Cache do que já foi analisado (tamanho, cabeçalho, estrutura MIME) para não rebaixar mensagens.
+- Comandos: LOGIN/AUTHENTICATE PLAIN, LIST, STATUS, SELECT/EXAMINE, FETCH (envelope, estrutura, seções, trechos), STORE, SEARCH, COPY/MOVE, EXPUNGE, APPEND (rascunhos), CREATE/RENAME/DELETE, IDLE, NAMESPACE, UNSELECT, UIDPLUS, SPECIAL-USE.
+- Regras do JMB Mail refletidas no IMAP: a mensagem só existe em uma pasta (COPY move); `\Deleted` + EXPUNGE manda para a Lixeira e, dentro da Lixeira, apaga de vez; APPEND só em Rascunhos; só `\Seen` e `\Flagged` vão ao servidor (`\Answered`, `\Deleted` e flags livres ficam na ponte). **Ainda não há envio (SMTP)** por IMAP.
+- Segurança: só entra com senha de aplicativo (a senha da conta não funciona); bloqueio por IP e usuário depois de 8 falhas em 10 minutos; limite de conexões por IP e por conta; TLS 1.2 ou superior.
+- Configurações → Senhas de aplicativo agora mostra servidor e porta do IMAP depois de criar a senha. Manual: seção 8.4 reescrita.
+- Publicação: serviço `jmb-imap-bridge` (systemd), certificado do Let's Encrypt com renovação automática, Dovecot antigo restrito a `localhost`. Testado com 21 testes (cliente ImapFlow contra um JMAP de mentira) e, no servidor real, login, pastas, contagens, leitura de metadados, download byte a byte, cabeçalhos e busca.
+
 ## v2026.11.20-13
 
 - **Receber pela Cloudflare em domínio externo.** Em Administração → Domínios → Configurar o recebimento → Cloudflare Email Routing, o botão deixou de ficar travado em domínios com DNS fora da Cloudflare: agora é **"Verificar e ativar"**, com a explicação de como trazer o DNS para a Cloudflare. Quando o DNS já está na conta, o domínio é reconhecido, o MX antigo é trocado (com confirmação) e o roteamento é ligado.
