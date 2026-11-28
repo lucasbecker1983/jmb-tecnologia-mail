@@ -1,6 +1,6 @@
 "use client";
 
-import packageJson from "../../package.json";
+import { APP_VERSION } from "@/lib/app-version";
 import { useSidebar } from "./sidebar-state";
 import { useShortcuts } from "./shortcuts";
 import { Keyboard } from "@/components/icons";
@@ -44,7 +44,7 @@ export function PoweredBy({ className = "px-1" }: { className?: string }) {
           className="hover:underline text-neutral-500"
           rel="noreferrer"
         >
-          JMB Tecnologia Mail v{packageJson.version}
+          JMB Tecnologia Mail v{APP_VERSION}
         </a>
         {" · "}
         <a

@@ -3,6 +3,11 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.11.28-2
+
+- O rodapé passou a mostrar a versão desta edição (ex.: `JMB Tecnologia Mail v2026.11.28-2`) em vez do número `0.5.5` do projeto original. A versão agora vem de `src/lib/app-version.ts` e deve ser atualizada a cada publicação, junto com o CHANGELOG e a tag.
+- Removido de Administração o cartão "Atualizar", que comparava com o projeto original (0.5.5) e poderia trazer o código dele por cima desta edição.
+
 ## v2026.11.28-1
 
 - **IMAP para todas as contas.** Nova ponte IMAP (`imap-bridge/`): um servidor Node.js que traduz IMAP em JMAP, já que o Cloudflare Workers não aceita conexões IMAP. Gmail (app do celular), Outlook, Apple Mail, Thunderbird e outros leem a caixa por `imap.jmbtecnologia.com.br`, porta 993 (SSL/TLS) ou 143 (STARTTLS), com o e-mail e uma **senha de aplicativo**. Serve todos os domínios do sistema.
