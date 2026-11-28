@@ -9,6 +9,7 @@ flags locais (SQLite). Apagar `state.db` só faz os programas baixarem tudo de n
 - Login: e-mail + **senha de aplicativo** (Configurações → Senhas de aplicativo).
   A senha da conta não funciona (nem poderia: há segundo fator).
 - Saída: JMAP em `JMAP_BASE`, com HTTP Basic.
+- Envio: SMTP de submissão (`src/smtp.mjs`), também por JMAP (Email/import + EmailSubmission/set).
 
 ## O que o JMB Mail permite (e por isso o IMAP também)
 
@@ -19,7 +20,7 @@ flags locais (SQLite). Apagar `state.db` só faz os programas baixarem tudo de n
 | COPY | Como a mensagem só existe em uma pasta, COPY **move**. |
 | EXPUNGE | Mensagem com `\Deleted` vai para a Lixeira; dentro da Lixeira é apagada de vez. |
 | APPEND | Só em Rascunhos (limitação do `Email/import`). Mensagens enviadas já ficam em Enviados sozinhas. |
-| Envio (SMTP) | Ainda não existe nesta ponte. |
+| Envio (SMTP) | Servidor de submissão nas portas 465 (TLS) e 587 (STARTTLS), mesma senha de aplicativo. Cada mensagem é importada como rascunho e enviada pelo JMB Mail (Resend, com reserva Maileroo) e fica em Enviados. Só aceita remetentes da conta; destinatários só do envelope viram Cco; limite de 10 MB, 50 destinatários e 100 mensagens por hora por conta. |
 | Mensagens enviadas pelo app | O JMB Mail não guarda o MIME original: o conteúdo é remontado (sem anexos) ao baixar. |
 
 ## Instalação (resumo; precisa de root)

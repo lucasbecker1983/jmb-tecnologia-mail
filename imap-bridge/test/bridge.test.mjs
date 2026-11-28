@@ -22,12 +22,12 @@ before(async () => {
 	fake.add(inbox, rawMessage({ id: "a", subject: "Primeira", body: "ola mundo" }), { seen: true });
 	fake.add(inbox, rawMessage({ id: "b", subject: "Segunda", from: "Maria <maria@ex.com>", body: "reuniao amanha" }));
 	fake.add(inbox, rawMessage({ id: "c", subject: "Terceira com acento: ação", body: "texto final" }), { flagged: true });
-	const config = { ...loadConfig({ JMAP_BASE: base, IMAP_DATA_DIR: dir, IMAP_TLS_CERT: join(dir, "c.pem"), IMAP_TLS_KEY: join(dir, "k.pem"), IMAPS_PORT: "0", IMAP_PORT: "0", IMAP_IDLE_POLL_MS: "300" }), portTls: 0, portPlain: 0 };
+	const config = { ...loadConfig({ JMAP_BASE: base, IMAP_DATA_DIR: dir, IMAP_TLS_CERT: join(dir, "c.pem"), IMAP_TLS_KEY: join(dir, "k.pem"), IMAPS_PORT: "0", IMAP_PORT: "0", IMAP_IDLE_POLL_MS: "300" }), portTls: 0, portPlain: 0, smtpPortTls: 0, smtpPortPlain: 0 };
 	server = startServer(config, () => {});
 	// porta 0 deixa o SO escolher; startServer so liga se porta truthy, entao liga manualmente
 	server.close();
 	port = 19930 + Math.floor(Math.random() * 500);
-	server = startServer({ ...config, portTls: port, portPlain: 0 }, () => {});
+	server = startServer({ ...config, portTls: port, portPlain: 0, bind: "127.0.0.1" }, () => {});
 	await new Promise((r) => setTimeout(r, 200));
 });
 

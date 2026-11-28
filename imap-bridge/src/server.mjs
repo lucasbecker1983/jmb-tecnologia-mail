@@ -7,6 +7,7 @@ import tls from "node:tls";
 import { readFileSync } from "node:fs";
 import { Store } from "./store.mjs";
 import { ImapSession } from "./session.mjs";
+import { SmtpSession, HourlyQuota } from "./smtp.mjs";
 
 export class Limiter {
 	constructor({ maxFails = 8, windowMs = 10 * 60_000, blockMs = 15 * 60_000, perUser = 15, perIp = 40 } = {}) {
@@ -80,6 +81,10 @@ export function loadConfig(env = process.env) {
 		bind: env.IMAP_BIND ?? "0.0.0.0",
 		portTls: Number(env.IMAPS_PORT ?? 993),
 		portPlain: Number(env.IMAP_PORT ?? 143),
+		smtpPortTls: Number(env.SMTPS_PORT ?? 465),
+		smtpPortPlain: Number(env.SMTP_PORT ?? 587),
+		smtpHostname: env.SMTP_HOSTNAME ?? "imap.jmbtecnologia.com.br",
+		smtpHourlyLimit: Number(env.SMTP_HOURLY_LIMIT ?? 100),
 		banner: env.IMAP_BANNER ?? "JMB Tecnologia Mail pronto",
 		timeoutMs: 30 * 60_000,
 		idleTimeoutMs: 31 * 60_000,
@@ -123,7 +128,30 @@ export function startServer(config, log = defaultLog) {
 		new ImapSession({ socket, secure, config, store, limiter, log, tlsContext: () => context });
 	};
 
+	const quota = new HourlyQuota(config.smtpHourlyLimit ?? 100);
+	const handleSmtp = (socket, secure) => {
+		const ip = socket.remoteAddress ?? "?";
+		if (!limiter.connect(ip)) {
+			socket.destroy();
+			return;
+		}
+		socket.once("close", () => limiter.disconnect(ip));
+		new SmtpSession({ socket, secure, config, limiter, log, tlsContext: () => context, quota });
+	};
+
 	const servers = [];
+	if (config.smtpPortTls) {
+		const s = tls.createServer({ cert: readFileSync(config.tlsCert), key: readFileSync(config.tlsKey), minVersion: "TLSv1.2" }, (socket) => handleSmtp(socket, true));
+		s.on("tlsClientError", () => {});
+		tlsServers.push(s);
+		s.listen(config.smtpPortTls, config.bind, () => log("escutando", { porta: config.smtpPortTls, tls: true, protocolo: "SMTP" }));
+		servers.push(s);
+	}
+	if (config.smtpPortPlain) {
+		const s = net.createServer((socket) => handleSmtp(socket, false));
+		s.listen(config.smtpPortPlain, config.bind, () => log("escutando", { porta: config.smtpPortPlain, tls: "STARTTLS", protocolo: "SMTP" }));
+		servers.push(s);
+	}
 	if (config.portTls) {
 		const s = tls.createServer({ cert: readFileSync(config.tlsCert), key: readFileSync(config.tlsKey), minVersion: "TLSv1.2" }, (socket) => handle(socket, true));
 		s.on("tlsClientError", () => {});

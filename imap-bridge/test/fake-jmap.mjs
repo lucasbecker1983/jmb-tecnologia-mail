@@ -9,7 +9,7 @@ export function rawMessage({ from = "Joao <joao@ex.com>", to = "ana@x.com", subj
 }
 
 export function createFakeJmap() {
-	const state = { n: 0, mailboxes: [], emails: new Map(), uploads: new Map(), version: 1, calls: [] };
+	const state = { n: 0, mailboxes: [], emails: new Map(), uploads: new Map(), version: 1, calls: [], sent: [] };
 	const root = "mbx1";
 	const mk = (id, name, parentId, role, order) => ({ id, name, parentId, role, sortOrder: order, totalEmails: 0, unreadEmails: 0, myRights: { mayAddItems: true, mayRemoveItems: true, maySetSeen: true } });
 	state.mailboxes = [
@@ -120,6 +120,21 @@ export function createFakeJmap() {
 			state.version++;
 			return { updated, notUpdated, destroyed };
 		},
+		"Identity/get": () => ({ list: [{ id: `${root}~ana@x.com`, email: "ana@x.com", name: "Ana" }, { id: `${root}~vendas@x.com`, email: "vendas@x.com", name: "Vendas" }] }),
+		"EmailSubmission/set": (a, created) => {
+			const out = {};
+			const notCreated = {};
+			for (const [cid, v] of Object.entries(a.create ?? {})) {
+				const eid = created[String(v.emailId).replace(/^#/, "")] ?? v.emailId;
+				const e = state.emails.get(eid);
+				if (state.failSend) { notCreated[cid] = { type: "forbidden", description: "Limite do Resend" }; continue; }
+				if (!e) { notCreated[cid] = { type: "invalidProperties" }; continue; }
+				state.sent.push({ identityId: v.identityId, raw: e.raw.toString() });
+				state.emails.delete(eid);
+				out[cid] = { id: `sent_${state.sent.length}` };
+			}
+			return { created: out, notCreated };
+		},
 		"Email/import": (a) => {
 			const created = {};
 			const notCreated = {};
@@ -156,11 +171,14 @@ export function createFakeJmap() {
 		}
 		if (req.url === "/jmap/api" && req.method === "POST") {
 			const { methodCalls } = JSON.parse(body.toString());
+			const createdIds = {};
 			const out = methodCalls.map(([name, args, id]) => {
 				state.calls.push(name);
 				const fn = methods[name];
 				if (!fn) return ["error", { type: "unknownMethod" }, id];
-				return [name, { accountId: "usr1", ...fn(args) }, id];
+				const result = fn(args, createdIds);
+				if (name === "Email/import") for (const [cid, c] of Object.entries(result.created ?? {})) createdIds[cid] = c.id;
+				return [name, { accountId: "usr1", ...result }, id];
 			});
 			res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ methodResponses: out }));
 			return;

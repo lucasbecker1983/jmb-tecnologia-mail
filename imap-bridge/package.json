@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Ponte IMAP para o JMB Tecnologia Mail: traduz IMAP em JMAP (AGPLv3).",
   "license": "AGPL-3.0-only",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test test/*.test.mjs"
@@ -14,6 +16,7 @@
     "better-sqlite3": "^12.0.0"
   },
   "devDependencies": {
-    "imapflow": "^1.0.0"
+    "imapflow": "^1.0.0",
+    "nodemailer": "^10.6.1"
   }
 }
