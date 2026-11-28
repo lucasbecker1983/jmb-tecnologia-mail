@@ -14,6 +14,9 @@ import { createJmapApiKey } from "./utils";
 import { buildSignInQrPayload } from "./sign-in-qr-utils";
 
 /** Upper bound `POST /api/api-keys` places on `mailboxIds`. */
+/** Servidor IMAP (ponte JMAP→IMAP, pasta imap-bridge/). */
+const IMAP_HOST = "imap.jmbtecnologia.com.br";
+
 const MAX_KEY_MAILBOXES = 30;
 
 /**
@@ -82,6 +85,12 @@ export function EmailClientsSettings() {
 					<Field label={t("emailClients.server")} value={server} onCopy={copy} copied={copied} />
 					<Field label={t("emailClients.username")} value={username || t("emailClients.anyValue")} onCopy={copy} copied={copied} />
 					<Field label={t("emailClients.passwordApiKey")} value={key} onCopy={copy} copied={copied} mono />
+					<div className="space-y-2 rounded-xl bg-white p-4">
+						<p className="text-sm font-medium">{t("emailClients.imapTitle")}</p>
+						<Field label={t("emailClients.imapServer")} value={IMAP_HOST} onCopy={copy} copied={copied} />
+						<Field label={t("emailClients.imapPort")} value="993 (SSL/TLS)" onCopy={copy} copied={copied} />
+						<p className="text-xs text-neutral-500">{t("emailClients.imapHint")}</p>
+					</div>
 					{qr && (
 						<div className="flex flex-col items-center gap-2 rounded-xl bg-white p-4">
 							{/* eslint-disable-next-line @next/next/no-img-element */}

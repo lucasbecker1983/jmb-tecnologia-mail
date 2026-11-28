@@ -355,9 +355,30 @@ O JMB Tecnologia Mail é um **PWA**: instala direto do navegador, com ícone na 
 
 **Notificações de e-mail novo:** dentro do app, abra **Configurações → Entrada** e ative as notificações push (alertas mesmo com o app fechado). No iPhone isso só funciona com o app instalado na Tela de Início (iOS 16.4 ou mais novo).
 
-### 8.4 Outros aplicativos de e-mail
+### 8.4 Outros aplicativos de e-mail (IMAP)
 
-O sistema usa o protocolo **JMAP**, e **não** tem IMAP/POP. Outlook e o app do Gmail **não funcionam**. Em **Configurações → Senhas de aplicativo** dá para gerar uma senha para clientes compatíveis com JMAP. Para a maioria das pessoas, o app instalado (seção 8.3) é o melhor caminho.
+O JMB Mail roda em Cloudflare Workers, que não aceitam IMAP. Por isso a versão JMB inclui uma **ponte IMAP** (pasta `imap-bridge/`): um servidor comum que traduz IMAP em JMAP. Com ela, Gmail (app do celular), Outlook, Apple Mail, Thunderbird e outros leem a caixa normalmente.
+
+**Para cada pessoa usar:**
+
+1. No webmail, abra **Configurações → Senhas de aplicativo**, escolha as caixas e clique em **Criar senha de aplicativo**. A senha aparece **uma única vez**.
+2. No programa de e-mail, adicione uma conta **IMAP** com:
+   - **Servidor:** `imap.jmbtecnologia.com.br`, porta **993**, segurança **SSL/TLS**
+   - **Usuário:** o endereço de e-mail completo
+   - **Senha:** a senha de aplicativo (**não** a senha da conta)
+3. Cada programa/celular deve ter a sua própria senha de aplicativo; para cortar o acesso de um deles, apague a senha em **Configurações → Chaves de API**.
+
+**Como as coisas se comportam:**
+
+- Pastas: Entrada, Rascunhos, Enviados, Arquivo, Spam, Lixeira e as pastas criadas por você. Caixas compartilhadas aparecem como `endereco@dominio/Pasta`.
+- Marcar como lida e estrela valem no webmail e no programa. Respondida e outras marcas ficam só no programa.
+- Como cada mensagem só existe em **uma** pasta, "copiar" para outra pasta na prática **move**.
+- Apagar manda para a Lixeira; apagar de dentro da Lixeira exclui de vez.
+- O programa só consegue **guardar rascunhos** por IMAP. Mensagens enviadas pelo webmail já ficam em Enviados.
+- **Enviar** e-mail por esses programas ainda não é possível (não há SMTP). Para responder, use o webmail ou o app instalado (seção 8.3).
+- Mensagens enviadas pelo próprio sistema não guardam o arquivo original: ao baixar, o texto é remontado, sem anexos.
+
+**Para quem mantém a ponte** (texto completo em `imap-bridge/README.md`): serviço `jmb-imap-bridge` (systemd), certificado do `imap.jmbtecnologia.com.br` renovado pelo certbot, estado em `/var/lib/jmb-imap-bridge/state.db`. Apagar esse arquivo só obriga os programas a baixar tudo de novo.
 
 ---
 
