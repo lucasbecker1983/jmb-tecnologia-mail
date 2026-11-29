@@ -3,6 +3,14 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.11.28-3
+
+- **Envio por SMTP para todas as contas.** A ponte IMAP agora também aceita SMTP de submissão em `imap.jmbtecnologia.com.br`, porta **465** (SSL/TLS) ou **587** (STARTTLS), com o e-mail e a mesma senha de aplicativo do IMAP. Gmail, Outlook, Apple Mail e Thunderbird passam a enviar, não só ler.
+- Como funciona: a ponte recebe a mensagem, envia para o JMB Mail (upload, importação e `EmailSubmission` numa única requisição) e o sistema entrega pelo Resend, com Maileroo de reserva; a cópia fica em Enviados. Se o envio falhar, o rascunho temporário é apagado.
+- Regras: autenticação só sob TLS (PLAIN/LOGIN); só aceita remetente que seja identidade da conta; destinatários só do envelope (cópia oculta do Gmail) viram o cabeçalho `Bcc:`; limites de 10 MB, 50 destinatários e 100 mensagens por hora por conta; mesmo bloqueio por falhas de senha do IMAP.
+- Configurações → Senhas de aplicativo mostra também servidor e portas de envio. Manual: seção 8.4 atualizada (PDF regenerado). Firewall: portas 465 e 587 liberadas no UFW.
+- Testes: 10 novos (envio por 465 e 587, anexo, acentos, Cco, remetente de outra conta, senha errada, falha de envio sem rascunho); 31 no total.
+
 ## v2026.11.28-2
 
 - O rodapé passou a mostrar a versão desta edição (ex.: `JMB Tecnologia Mail v2026.11.28-2`) em vez do número `0.5.5` do projeto original. A versão agora vem de `src/lib/app-version.ts` e deve ser atualizada a cada publicação, junto com o CHANGELOG e a tag.

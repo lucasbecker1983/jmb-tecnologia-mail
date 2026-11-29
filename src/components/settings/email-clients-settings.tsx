@@ -89,6 +89,8 @@ export function EmailClientsSettings() {
 						<p className="text-sm font-medium">{t("emailClients.imapTitle")}</p>
 						<Field label={t("emailClients.imapServer")} value={IMAP_HOST} onCopy={copy} copied={copied} />
 						<Field label={t("emailClients.imapPort")} value="993 (SSL/TLS)" onCopy={copy} copied={copied} />
+						<Field label={t("emailClients.smtpServer")} value={IMAP_HOST} onCopy={copy} copied={copied} />
+						<Field label={t("emailClients.smtpPort")} value={t("emailClients.smtpPortValue")} onCopy={copy} copied={copied} />
 						<p className="text-xs text-neutral-500">{t("emailClients.imapHint")}</p>
 					</div>
 					{qr && (

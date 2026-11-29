@@ -355,9 +355,9 @@ O JMB Tecnologia Mail é um **PWA**: instala direto do navegador, com ícone na 
 
 **Notificações de e-mail novo:** dentro do app, abra **Configurações → Entrada** e ative as notificações push (alertas mesmo com o app fechado). No iPhone isso só funciona com o app instalado na Tela de Início (iOS 16.4 ou mais novo).
 
-### 8.4 Outros aplicativos de e-mail (IMAP)
+### 8.4 Outros aplicativos de e-mail (IMAP e SMTP)
 
-O JMB Mail roda em Cloudflare Workers, que não aceitam IMAP. Por isso a versão JMB inclui uma **ponte IMAP** (pasta `imap-bridge/`): um servidor comum que traduz IMAP em JMAP. Com ela, Gmail (app do celular), Outlook, Apple Mail, Thunderbird e outros leem a caixa normalmente.
+O JMB Mail roda em Cloudflare Workers, que não aceitam IMAP. Por isso a versão JMB inclui uma **ponte IMAP** (pasta `imap-bridge/`): um servidor comum que traduz IMAP e SMTP em JMAP. Com ela, Gmail (app do celular), Outlook, Apple Mail, Thunderbird e outros **leem e enviam** e-mail normalmente.
 
 **Para cada pessoa usar:**
 
@@ -366,6 +366,7 @@ O JMB Mail roda em Cloudflare Workers, que não aceitam IMAP. Por isso a versão
    - **Servidor:** `imap.jmbtecnologia.com.br`, porta **993**, segurança **SSL/TLS**
    - **Usuário:** o endereço de e-mail completo
    - **Senha:** a senha de aplicativo (**não** a senha da conta)
+   - **Envio (SMTP):** servidor `imap.jmbtecnologia.com.br`, porta **465** (SSL/TLS) ou **587** (STARTTLS), com autenticação, mesmo usuário e mesma senha de aplicativo
 3. Cada programa/celular deve ter a sua própria senha de aplicativo; para cortar o acesso de um deles, apague a senha em **Configurações → Chaves de API**.
 
 **Como as coisas se comportam:**
@@ -375,7 +376,7 @@ O JMB Mail roda em Cloudflare Workers, que não aceitam IMAP. Por isso a versão
 - Como cada mensagem só existe em **uma** pasta, "copiar" para outra pasta na prática **move**.
 - Apagar manda para a Lixeira; apagar de dentro da Lixeira exclui de vez.
 - O programa só consegue **guardar rascunhos** por IMAP. Mensagens enviadas pelo webmail já ficam em Enviados.
-- **Enviar** e-mail por esses programas ainda não é possível (não há SMTP). Para responder, use o webmail ou o app instalado (seção 8.3).
+- **Enviar** pelo programa funciona: a ponte entrega a mensagem ao JMB Mail, que envia pelo Resend (com reserva) e guarda a cópia em Enviados. Só é aceito remetente que seja um endereço da própria conta. Limites por conta: 10 MB por mensagem, 50 destinatários e 100 mensagens por hora.
 - Mensagens enviadas pelo próprio sistema não guardam o arquivo original: ao baixar, o texto é remontado, sem anexos.
 
 **Para quem mantém a ponte** (texto completo em `imap-bridge/README.md`): serviço `jmb-imap-bridge` (systemd), certificado do `imap.jmbtecnologia.com.br` renovado pelo certbot, estado em `/var/lib/jmb-imap-bridge/state.db`. Apagar esse arquivo só obriga os programas a baixar tudo de novo.
