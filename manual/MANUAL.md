@@ -367,6 +367,7 @@ O JMB Mail roda em Cloudflare Workers, que não aceitam IMAP. Por isso a versão
    - **Usuário:** o endereço de e-mail completo
    - **Senha:** a senha de aplicativo (**não** a senha da conta)
    - **Envio (SMTP):** servidor `imap.jmbtecnologia.com.br`, porta **465** (SSL/TLS) ou **587** (STARTTLS), com autenticação, mesmo usuário e mesma senha de aplicativo
+   - Também funcionam, com o mesmo certificado, os nomes do próprio domínio do e-mail: `imap.`, `smtp.` e `mail.` seguidos do domínio (por exemplo `imap.infinitytea.com.br`). Cada domínio novo cadastrado ganha esses nomes sozinho em até 15 minutos.
 3. Cada programa/celular deve ter a sua própria senha de aplicativo; para cortar o acesso de um deles, apague a senha em **Configurações → Chaves de API**.
 
 **Como as coisas se comportam:**

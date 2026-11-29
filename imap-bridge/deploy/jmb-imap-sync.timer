@@ -1,0 +1,10 @@
+[Unit]
+Description=Confere de 15 em 15 minutos se ha dominio novo no JMB Mail
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

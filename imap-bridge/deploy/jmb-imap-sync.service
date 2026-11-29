@@ -1,0 +1,9 @@
+[Unit]
+Description=JMB Tecnologia Mail - sincroniza DNS e certificado dos dominios (imap/smtp/mail)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node /usr/local/sbin/jmb-imap-sync.mjs
+TimeoutStartSec=600

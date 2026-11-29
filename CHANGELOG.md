@@ -3,6 +3,12 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.11.29-1
+
+- **Servidor de e-mail por domínio, automático.** Todo domínio cadastrado no JMB Mail ganha sozinho `imap.`, `smtp.` e `mail.<domínio>`: o serviço `jmb-imap-sync` (a cada 15 minutos) cria o registro DNS na Cloudflare, acrescenta o nome ao nginx e amplia o certificado da ponte, com reinício do serviço. Nada é apagado. Detalhes em `imap-bridge/README.md`.
+- Hoje cobre jmbtecnologia.com.br, infinitytea.com.br e nexocartoes.com.br (um certificado de 10 nomes, todos verificados em 993, 143, 465 e 587). O certificado também cobre o domínio principal `jmbtecnologia.com.br`, que respondia nas portas de e-mail com o nome errado e causava o aviso de certificado no Gmail.
+- Manual: seção 8.4 passa a citar os nomes de cada domínio. Testes: 4 novos (35 no total).
+
 ## v2026.11.28-3
 
 - **Envio por SMTP para todas as contas.** A ponte IMAP agora também aceita SMTP de submissão em `imap.jmbtecnologia.com.br`, porta **465** (SSL/TLS) ou **587** (STARTTLS), com o e-mail e a mesma senha de aplicativo do IMAP. Gmail, Outlook, Apple Mail e Thunderbird passam a enviar, não só ler.

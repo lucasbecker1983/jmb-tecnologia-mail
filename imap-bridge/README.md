@@ -37,6 +37,16 @@ systemctl enable --now jmb-imap-bridge
 
 O DNS `imap.jmbtecnologia.com.br` deve apontar (sem proxy da Cloudflare) para o servidor.
 
+## Domínios novos: automático
+
+O serviço `jmb-imap-sync` (timer de 15 em 15 minutos, `deploy/jmb-imap-sync.*`, script `deploy/sync-dominios.mjs` instalado em `/usr/local/sbin/jmb-imap-sync.mjs`) lê os domínios ativos do JMB Mail (D1, somente leitura) e, para cada um, garante `imap.`, `smtp.` e `mail.<domínio>`:
+
+1. cria o registro A (só DNS, sem proxy) na Cloudflare apontando para o IP da ponte (`IMAP_BIND`); se o nome já existir apontando para outro lugar, ele é ignorado e registrado no log;
+2. acrescenta o nome ao vhost de validação do nginx (`server_name`), testando com `nginx -t` e voltando atrás se falhar;
+3. amplia o certificado `imap.jmbtecnologia.com.br` (certbot `--expand`) e reinicia a ponte pelo `renew-hook.sh`.
+
+Nunca apaga nada. Para rodar na hora: `sudo systemctl start jmb-imap-sync` e `journalctl -u jmb-imap-sync`. Ensaio sem alterar: `sudo node /usr/local/sbin/jmb-imap-sync.mjs --dry-run`. Depois de mudar o script no repositório, copie de novo para `/usr/local/sbin`. Domínio com DNS fora da conta Cloudflare do token não é atendido (fica no log como erro de DNS).
+
 ## Testes
 
 ```bash
