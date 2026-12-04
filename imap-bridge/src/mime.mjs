@@ -223,7 +223,7 @@ export function getSection(buf, root, spec) {
 	const m = spec.trim().match(/^((?:\d+\.)*\d+)?\.?(.*)$/s);
 	const nums = m[1] ? m[1].split(".").map(Number) : [];
 	const rest = (m[2] ?? "").trim();
-	let part = nums.length ? resolvePart(root, nums) : root;
+	const part = nums.length ? resolvePart(root, nums) : root;
 	if (!part) return null;
 	if (rest === "") {
 		if (!nums.length) return buf.subarray(root.hdr[0], root.body[1]); // BODY[] inteiro

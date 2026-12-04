@@ -3,6 +3,7 @@ import { getDb } from "@/db";
 import { appSettings } from "@/db/schema";
 import type { Branding } from "./types";
 import { getLicenseEntitlements } from "@/lib/licenses/service";
+import { brandingCache } from "./cache-utils";
 
 export const APP_SETTINGS_ID = "default";
 export const DEFAULT_APP_NAME = "JMB Tecnologia Mail";
@@ -62,5 +63,7 @@ export async function updateBranding(
 				updatedAt: new Date(),
 			},
 		});
+	// This isolate shows the change at once; others catch up within the cache TTL.
+	brandingCache.clear();
 	return getBranding(env);
 }

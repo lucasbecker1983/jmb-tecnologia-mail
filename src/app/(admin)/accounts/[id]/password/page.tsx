@@ -6,7 +6,7 @@ import { Copy, KeyRound } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/auth/password-input";
 import { Label } from "@/components/ui/label";
 import { StepUpDialog } from "@/components/settings/step-up-dialog";
 import { loadSecurityStatus } from "@/components/settings/passkey-settings-utils";
@@ -70,9 +70,8 @@ export default function AccountPasswordPage() {
 					<>
 						<div className="space-y-2">
 							<Label htmlFor="account-new-password">{t("account.password.new")}</Label>
-							<Input
+							<PasswordInput
 								id="account-new-password"
-								type="password"
 								autoComplete="new-password"
 								minLength={8}
 								maxLength={128}

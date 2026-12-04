@@ -5,6 +5,7 @@ import { KeyRound, ShieldCheck } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PasswordInput } from "@/components/auth/password-input";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authErrorText } from "@/lib/auth/error-messages";
@@ -130,9 +131,8 @@ export function StepUpDialog({
 					>
 						<div className="space-y-2">
 							<Label htmlFor="step-up-password">{t("common.password")}</Label>
-							<Input
+							<PasswordInput
 								id="step-up-password"
-								type="password"
 								autoComplete="current-password"
 								value={password}
 								onChange={(event) => setPassword(event.target.value)}

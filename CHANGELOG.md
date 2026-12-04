@@ -3,6 +3,13 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.04-1
+
+- **Menos erros 1102 (limite de CPU do plano grátis).** A raiz `/` agora é respondida direto pelo Worker, antes de renderizar qualquer coisa ou consultar o banco: 307 para `/inbox` quando existe o cookie `ep_session`, senão para `/login`. A sessão continua sendo validada de verdade na `/inbox`, que manda sessão inválida para o login.
+- Branding (nome do app), domínio do login (pelo hostname) e a checagem "já existe um administrador" ficam em memória do isolate por 60 segundos, em vez de ir ao D1 a cada abertura de `/login`, `/forgot-password` e do layout raiz. Erros não são guardados, "ainda não há administrador" nunca é guardado, e salvar o branding limpa o cache do próprio isolate (os outros acompanham em até 60 s). Sem mudança de schema, de migrations nem do hash de senhas (continua bcrypt).
+- **Olho nos campos de senha.** Além do login, o botão de mostrar/ocultar passou a valer na troca de senha (Configurações), na redefinição por link, no cadastro, na confirmação de identidade, na criação de conta e na troca de senha de uma conta pelo administrador. Chaves de API e segredos continuam ocultos.
+- Corrigido um erro de lint na ponte IMAP (`const` em vez de `let`). Testes: 10 novos para o redirecionamento da raiz e o cache.
+
 ## v2026.11.29-1
 
 - **Servidor de e-mail por domínio, automático.** Todo domínio cadastrado no JMB Mail ganha sozinho `imap.`, `smtp.` e `mail.<domínio>`: o serviço `jmb-imap-sync` (a cada 15 minutos) cria o registro DNS na Cloudflare, acrescenta o nome ao nginx e amplia o certificado da ponte, com reinício do serviço. Nada é apagado. Detalhes em `imap-bridge/README.md`.

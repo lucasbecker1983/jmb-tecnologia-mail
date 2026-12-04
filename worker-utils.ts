@@ -121,3 +121,34 @@ export function withD1BookmarkCookie(request: Request, response: Response, sessi
 	copy.headers.append("Set-Cookie", `${D1_SESSION_COOKIE}=${encodeURIComponent(bookmark)}; HttpOnly; SameSite=Lax; Path=/`);
 	return copy;
 }
+
+/** Name of the session cookie; keep in sync with `SESSION_COOKIE` in `src/lib/auth/session.ts` (a test checks it). */
+export const ROOT_SESSION_COOKIE = "ep_session";
+
+/** True when the Cookie header carries a non-empty session cookie. Presence only: the real check is the destination page. */
+export function hasSessionCookie(cookieHeader: string | null): boolean {
+	if (!cookieHeader) return false;
+	for (const part of cookieHeader.split(";")) {
+		const separator = part.indexOf("=");
+		if (separator === -1) continue;
+		if (part.slice(0, separator).trim() === ROOT_SESSION_COOKIE && part.slice(separator + 1).trim()) return true;
+	}
+	return false;
+}
+
+/**
+ * JMB fork: the root address is only a signpost (open the mailbox or the login), so it is answered
+ * here, before vinext renders anything or D1 is touched, which keeps it clear of the free plan's
+ * 10 ms CPU limit. Returns null for anything that is not a GET/HEAD of exactly "/". The session is
+ * not validated: `/inbox` does that and sends an invalid session on to `/login`.
+ */
+export function rootRedirectResponse(request: Request): Response | null {
+	if (request.method !== "GET" && request.method !== "HEAD") return null;
+	const url = new URL(request.url);
+	if (url.pathname !== "/") return null;
+	const target = hasSessionCookie(request.headers.get("cookie")) ? "/inbox" : "/login";
+	return new Response(null, {
+		status: 307,
+		headers: { Location: new URL(target, url).toString(), "Cache-Control": "private, no-store", Vary: "Cookie" },
+	});
+}

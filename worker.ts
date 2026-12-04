@@ -12,6 +12,7 @@ import {
 	isImportJobMessage,
 	isInboundQueueMessage,
 	isWebhookRetryMessage,
+	rootRedirectResponse,
 	withD1BookmarkCookie,
 	withD1ReadSession,
 } from "./worker-utils";
@@ -50,6 +51,9 @@ export default {
 			requested.protocol = "https:";
 			return Response.redirect(requested.toString(), 301);
 		}
+		// The root only points at /inbox or /login: answer it without rendering or querying anything.
+		const rootRedirect = rootRedirectResponse(request);
+		if (rootRedirect) return rootRedirect;
 		// Reads go through a D1 session anchored at the client's bookmark cookie so D1 can serve
 		// them from read replicas; email/queue/scheduled below keep primary reads on purpose.
 		const d1Session = withD1ReadSession(rawEnv, request);

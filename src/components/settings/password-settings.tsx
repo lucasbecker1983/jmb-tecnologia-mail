@@ -5,7 +5,7 @@ import { KeyRound } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/auth/password-input";
 import { Label } from "@/components/ui/label";
 import { updatePassword } from "./utils";
 import { authErrorText } from "@/lib/auth/error-messages";
@@ -102,15 +102,15 @@ export function PasswordSettings() {
 				<form onSubmit={change} className="space-y-4">
 					<div className="space-y-2">
 						<Label htmlFor="currentPassword">{t("settings.password.current")}</Label>
-						<Input id="currentPassword" type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required />
+						<PasswordInput id="currentPassword" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required />
 					</div>
 					<div className="space-y-2">
 						<Label htmlFor="newPassword">{t("settings.password.new")}</Label>
-						<Input id="newPassword" type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />
+						<PasswordInput id="newPassword" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />
 					</div>
 					<div className="space-y-2">
 						<Label htmlFor="confirmPassword">{t("settings.password.confirm")}</Label>
-						<Input id="confirmPassword" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
+						<PasswordInput id="confirmPassword" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
 					</div>
 					<div className="flex flex-wrap items-center gap-3">
 						<Button type="submit" disabled={busy}>{busy ? t("settings.password.changing") : t("settings.password.change")}</Button>
@@ -150,11 +150,11 @@ export function PasswordSettings() {
 					<p className="text-sm text-neutral-500">{t("passkey.noPassword")}</p>
 					<div className="space-y-2">
 						<Label htmlFor="setPassword">{t("settings.password.new")}</Label>
-						<Input id="setPassword" type="password" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />
+						<PasswordInput id="setPassword" autoComplete="new-password" minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />
 					</div>
 					<div className="space-y-2">
 						<Label htmlFor="setPasswordConfirm">{t("settings.password.confirm")}</Label>
-						<Input id="setPasswordConfirm" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
+						<PasswordInput id="setPasswordConfirm" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
 					</div>
 					<Button type="submit" disabled={busy}>
 						<KeyRound className="h-4 w-4" />
