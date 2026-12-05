@@ -45,7 +45,7 @@ export function MessageInviteCard({ messageId, hasCalendarAttachment, className 
 		const answer = currentInvite.attendees?.[0];
 		const key = { ACCEPTED: "invite.reply.accepted", TENTATIVE: "invite.reply.tentative", DECLINED: "invite.reply.declined" }[answer?.status ?? ""];
 		return (
-			<section className={clsx("rounded-xl bg-[#f0f4f8] p-4", className)}>
+			<section className={clsx("rounded-xl bg-panel p-4", className)}>
 				<div className="flex items-start gap-3">
 					<CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
 					<div className="min-w-0 flex-1">
@@ -91,7 +91,7 @@ export function MessageInviteCard({ messageId, hasCalendarAttachment, className 
 	}
 
 	return (
-		<section className={clsx("rounded-xl bg-[#f0f4f8] p-4", className)}>
+		<section className={clsx("rounded-xl bg-panel p-4", className)}>
 			<div className="flex items-start gap-3">
 				<CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
 				<div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export function MessageInviteCard({ messageId, hasCalendarAttachment, className 
 
 function InviteCardSkeleton({ className }: { className?: string }) {
 	return (
-		<section aria-busy="true" className={clsx("rounded-xl bg-[#f0f4f8] p-4", className)}>
+		<section aria-busy="true" className={clsx("rounded-xl bg-panel p-4", className)}>
 			<div className="flex items-start gap-3">
 				<Skeleton className="mt-0.5 h-5 w-5 shrink-0 rounded-md" />
 				<div className="min-w-0 flex-1 space-y-2">

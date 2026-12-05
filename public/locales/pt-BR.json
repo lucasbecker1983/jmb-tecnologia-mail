@@ -350,7 +350,7 @@
 	"template.saveFailed": "Não foi possível salvar o modelo",
 	"recipient.remove": "Remover {address}",
 	"search.mail": "Pesquisar e-mails",
-	"search.mailHint": "Pesquisar e-mails (pressione / para focar)",
+	"search.mailHint": "Pesquisar e-mails",
 	"search.clear": "Limpar pesquisa",
 	"search.openPalette": "Abrir paleta de comandos (⌘K)",
 	"notification.newEmail": "Novo e-mail",

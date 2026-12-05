@@ -3,4 +3,4 @@
  * Atualize junto com o CHANGELOG.md e a tag do git a cada publicação.
  * (O `version` do package.json é o do projeto original e não aparece para o usuário.)
  */
-export const APP_VERSION = "2026.12.05-2";
+export const APP_VERSION = "2026.12.05-3";

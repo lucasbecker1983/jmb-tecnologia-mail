@@ -318,7 +318,7 @@ export function MailboxSelector({ initialUser }: MailboxSelectorProps = {}) {
 			)}
 
 			{open && (
-				<div className="absolute right-0 top-14 w-[360px] overflow-hidden rounded-[28px] border border-neutral-200 bg-[#eef3fb] p-3 shadow-2xl shadow-neutral-900/20 max-h-[82vh] overflow-y-auto z-90">
+				<div className="absolute right-0 top-14 w-[360px] overflow-hidden rounded-[28px] border border-neutral-200 bg-panel-strong p-3 shadow-2xl shadow-neutral-900/20 max-h-[82vh] overflow-y-auto z-90">
 					<div className="rounded-[22px] bg-white px-2 py-2">
 						<Link
 							href="/inbox"
@@ -359,7 +359,7 @@ export function MailboxSelector({ initialUser }: MailboxSelectorProps = {}) {
 									type="button"
 									onClick={() => setInboxesOpen((value) => !value)}
 									aria-expanded={inboxesOpen}
-									className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wide text-neutral-500 hover:bg-[#f2f6fc]"
+									className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wide text-neutral-500 hover:bg-panel"
 								>
 									{t("account.inboxes", { count: otherMailboxes.length })}
 									<ChevronDown size={16} className={`transition-transform ${inboxesOpen ? "rotate-180" : ""}`} />
@@ -439,7 +439,7 @@ export function MailboxSelector({ initialUser }: MailboxSelectorProps = {}) {
 						<Link
 							href="/settings/account"
 							onClick={() => setOpen(false)}
-							className="flex items-center gap-3 px-5 py-4 text-sm font-medium text-neutral-800 hover:bg-[#f2f6fc]"
+							className="flex items-center gap-3 px-5 py-4 text-sm font-medium text-neutral-800 hover:bg-panel"
 						>
 							<Settings size={18} className="text-neutral-600" />
 							{t("account.settings")}
@@ -448,7 +448,7 @@ export function MailboxSelector({ initialUser }: MailboxSelectorProps = {}) {
 							<Link
 								href="/admin"
 								onClick={() => setOpen(false)}
-								className={`flex items-center gap-3 border-t border-neutral-100 px-5 py-4 text-sm font-medium text-neutral-800 hover:bg-[#f2f6fc] ${adminActive ? "bg-blue-50" : ""}`}
+								className={`flex items-center gap-3 border-t border-neutral-100 px-5 py-4 text-sm font-medium text-neutral-800 hover:bg-panel ${adminActive ? "bg-blue-50" : ""}`}
 							>
 								<ShieldCheck size={18} className="text-neutral-600" />
 								{t("account.admin")}
@@ -458,7 +458,7 @@ export function MailboxSelector({ initialUser }: MailboxSelectorProps = {}) {
 						<button
 							type="button"
 							onClick={logout}
-							className="flex w-full items-center gap-3 border-t border-neutral-100 px-5 py-4 text-left text-sm font-medium text-neutral-800 hover:bg-[#f2f6fc]"
+							className="flex w-full items-center gap-3 border-t border-neutral-100 px-5 py-4 text-left text-sm font-medium text-neutral-800 hover:bg-panel"
 						>
 							<LogOut size={18} className="text-neutral-600" />
 							{t("account.signOut")}

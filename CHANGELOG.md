@@ -3,6 +3,16 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.05-3
+
+- **Visual próprio, tirado do ícone do app.** A barra lateral (e-mail, Drive, Agenda e o menu do celular) ficou azul-noite, a cor de fundo do ícone, com texto claro. A pasta aberta é marcada pelo traço do envelope (azul → verde → violeta), o único lugar com o degradê além da barra de carregamento. O botão Escrever fica claro sobre o azul-noite.
+- **Fonte Lexend** no lugar da Geist, desenhada para reduzir o esforço de leitura. Ela é servida pelo próprio domínio, como antes.
+- Cinzas levemente azulados e o azul do ícone nos botões e links, no lugar das cores do Gmail. Tudo feito trocando as variáveis da paleta em `globals.css`. As cores fixas no código viraram os tokens `bg-page`, `bg-panel` e `bg-panel-strong`.
+- **Login com a mesma cara:** metade azul-noite com o nome e o título, metade branca com o formulário (no celular, a faixa azul fica em cima).
+- **Modo escuro em azul-noite**, no lugar do cinza do Gmail.
+- Correções: o nome do app no topo da barra não corta mais ("JMB Tecnolo…"); "Entrada" não gruda mais na contagem; a busca diz só "Pesquisar e-mails".
+- Barra lateral conferida em 1517×695 sem rolagem (Caixa de entrada e Drive). Testes: o stub de fontes do teste de traduções passou a conhecer a Lexend.
+
 ## v2026.12.05-2
 
 - **Página Sobre** em Configurações (`/settings/about`), aberta a todos os usuários: produto, versão, "Desenvolvido por JMB Tecnologia", a licença (baseado no Mailflare, GNU AGPLv3) e o endereço do código-fonte desta versão.

@@ -2,36 +2,140 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ── Identidade JMB Tecnologia Mail ──────────────────────────────────────────
+   Cores tiradas do ícone do app: o fundo azul-noite do ícone vira a barra lateral, e o traço do
+   envelope (azul → verde → violeta) aparece num lugar só: a marca da pasta aberta (e a barra de
+   carregamento). Os cinzas puxam levemente para o azul do ícone. As telas usam a paleta do
+   Tailwind direto (text-neutral-700, bg-blue-600…), então a identidade é aplicada trocando as
+   variáveis da paleta aqui, sem mexer em cada componente. */
 :root {
-	--color-neutral-500: #6b6b6b;
-	--background: #f6f8fc;
-	--foreground: #202124;
+	--background: #eef1f6;
+	--foreground: #1a2031;
 	--card: #ffffff;
-	--muted: #eef3fb;
-	--border: #dadce0;
-	--primary: #0b57d0;
+	--muted: #e6ebf3;
+	--border: #dfe3eb;
+	--primary: #2268b3;
 	--primary-foreground: #ffffff;
+	/* Barra lateral */
+	--night: #1b2340;
+	--night-raised: #2b3762;
+	/* Traço do envelope */
+	--v-blue: #2f8fd8;
+	--v-green: #8cc63f;
+	--v-violet: #a35ed8;
+	--v-stroke: linear-gradient(180deg, var(--v-blue), var(--v-green) 55%, var(--v-violet));
+}
+
+@theme {
+	--color-neutral-50: #f5f7fa;
+	--color-neutral-100: #eceff4;
+	--color-neutral-200: #dfe3eb;
+	--color-neutral-300: #c7cdd8;
+	--color-neutral-400: #8f98aa;
+	--color-neutral-500: #646e83;
+	--color-neutral-600: #4b5468;
+	--color-neutral-700: #363e51;
+	--color-neutral-800: #262d3e;
+	--color-neutral-900: #1a2031;
+	--color-neutral-950: #0f1320;
+	--color-blue-50: #eef5fc;
+	--color-blue-100: #dceaf8;
+	--color-blue-200: #b9d5f1;
+	--color-blue-300: #8bb9e7;
+	--color-blue-400: #5598da;
+	--color-blue-500: #2f7fcc;
+	--color-blue-600: #2268b3;
+	--color-blue-700: #1c5593;
+	--color-blue-800: #194677;
+	--color-blue-900: #183a61;
+	--color-blue-950: #102540;
+	/* Superfícies: fundo da página, painéis e linhas em destaque */
+	--color-page: #eef1f6;
+	--color-panel: #f1f4f9;
+	--color-panel-strong: #e6ebf3;
 }
 
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
+	--font-sans: var(--font-ui);
 	--no-font-mono: var(--font-geist-mono);
 }
 
 body {
 	background: var(--background);
 	color: var(--foreground);
-	font-family: var(--font-geist-sans), system-ui, sans-serif;
+	font-family: var(--font-ui), system-ui, sans-serif;
 }
 
 pre {
-	font-family: var(--font-geist-sans), system-ui, sans-serif;
+	font-family: var(--font-ui), system-ui, sans-serif;
 }
 
 .text {
-	font-family: var(--font-geist-sans), system-ui, sans-serif;
+	font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+/* ── Barra lateral azul-noite ────────────────────────────────────────────────
+   Dentro dela a escala de cinzas é invertida (texto claro sobre o azul-noite), do mesmo jeito que
+   o tema escuro faz com a página inteira. Vale para o e-mail, Drive, Agenda e o menu do celular. */
+.sidebar-night {
+	background-color: var(--night);
+	color-scheme: dark;
+	--color-white: #262f52;
+	--color-neutral-50: #212a4a;
+	--color-neutral-100: #262f52;
+	--color-neutral-200: #34406a;
+	--color-neutral-300: #4a5574;
+	--color-neutral-400: #7d88a3;
+	--color-neutral-500: #98a2b9;
+	--color-neutral-600: #b3bbcd;
+	--color-neutral-700: #d6dbe6;
+	--color-neutral-800: #eef1f7;
+	--color-neutral-900: #ffffff;
+	--color-neutral-950: #ffffff;
+	--color-stone-200: #34406a;
+	--color-blue-50: #26315a;
+	--color-blue-100: var(--night-raised);
+	--color-blue-200: #364575;
+	--color-blue-700: #b9d5f1;
+	--color-blue-900: #ffffff;
+	--color-blue-950: #ffffff;
+}
+
+/* Pasta aberta: o traço do envelope na borda esquerda. É o único lugar com o degradê. */
+.nav-active {
+	position: relative;
+}
+.nav-active::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 7px;
+	bottom: 7px;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: var(--v-stroke);
+}
+
+/* Botão Escrever: a peça mais clara da barra, para ser achado sem procurar. */
+.compose-button {
+	background-color: #ffffff;
+	color: var(--night);
+	box-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+}
+.compose-button:hover {
+	background-color: #e4ecf8;
+}
+.dark .compose-button {
+	background-color: #dfe6f2;
+}
+.dark .compose-button:hover {
+	background-color: #c9d5e8;
+}
+.compose-button:focus-visible {
+	outline: 2px solid var(--v-blue);
+	outline-offset: 2px;
 }
 
 @keyframes dialog-overlay-show {
@@ -133,6 +237,7 @@ pre {
 }
 
 .route-loading-bar {
+	background-image: linear-gradient(90deg, var(--v-blue), var(--v-green), var(--v-violet));
 	transform-origin: left;
 	animation: route-loading-bar 1.1s ease-in-out infinite;
 }
@@ -173,7 +278,7 @@ pre {
 	color: #525252;
 }
 .email-body a {
-	color: #2563eb;
+	color: var(--color-blue-600);
 	text-decoration: underline;
 }
 .email-body p {
@@ -233,25 +338,30 @@ button {
    instead of dimming it. */
 .dark {
 	color-scheme: dark;
-	--background: #202124;
-	--foreground: #e8eaed;
-	--card: #292a2d;
-	--muted: #303134;
-	--border: #3c4043;
-	--primary: #8ab4f8;
-	--primary-foreground: #202124;
-	--color-white: #292a2d;
+	--background: #121726;
+	--foreground: #e4e8f0;
+	--card: #1a2032;
+	--muted: #1d2436;
+	--border: #2b3449;
+	--primary: #8bb9e7;
+	--primary-foreground: #121726;
+	--night: #0c101d;
+	--night-raised: #232c49;
+	--color-page: #121726;
+	--color-panel: #1d2436;
+	--color-panel-strong: #262e44;
+	--color-white: #1a2032;
 	--color-black: #000;
-	--color-neutral-50: #303134;
-	--color-neutral-100: #35363a;
-	--color-neutral-200: #3c4043;
-	--color-neutral-300: #5f6368;
-	--color-neutral-400: #9aa0a6;
-	--color-neutral-500: #a8aeb4;
-	--color-neutral-600: #bdc1c6;
-	--color-neutral-700: #dadce0;
-	--color-neutral-800: #e8eaed;
-	--color-neutral-900: #f1f3f4;
+	--color-neutral-50: #1d2436;
+	--color-neutral-100: #222a3e;
+	--color-neutral-200: #2b3449;
+	--color-neutral-300: #475169;
+	--color-neutral-400: #8b95ab;
+	--color-neutral-500: #9ca5b9;
+	--color-neutral-600: #b6bdcc;
+	--color-neutral-700: #d2d7e2;
+	--color-neutral-800: #e4e8f0;
+	--color-neutral-900: #eef1f6;
 	--color-neutral-950: #ffffff;
 	--color-gray-50: #303134;
 	--color-gray-100: #35363a;
@@ -297,7 +407,8 @@ button {
 	--color-slate-800: #e8eaed;
 	--color-slate-900: #f1f3f4;
 	--color-slate-950: #ffffff;
-	--color-blue-50: #2c3d57;
+	--color-blue-50: #1d2c47;
+	--color-blue-100: #22375a;
 	--color-blue-100: #33486a;
 	--color-blue-200: oklch(42.4% 0.199 265.638);
 	--color-blue-300: oklch(48.8% 0.243 264.376);
@@ -481,8 +592,8 @@ button {
 /* Dark chips with white text (tooltip, compose header): the chip turns light, the text turns dark */
 .dark .bg-neutral-900.text-white, .dark .bg-neutral-800.text-white, .dark .bg-neutral-950.text-white { color: var(--color-neutral-50); }
 /* Buttons and highlights with white text keep their original saturated background, not the inverted one */
-.dark .bg-blue-600 { background-color: oklch(54.6% 0.245 262.881); }
-.dark .bg-blue-700, .dark .hover\:bg-blue-700:hover { background-color: oklch(48.8% 0.243 264.376); }
+.dark .bg-blue-600 { background-color: #2268b3; }
+.dark .bg-blue-700, .dark .hover\:bg-blue-700:hover { background-color: #1c5593; }
 .dark .bg-red-600 { background-color: oklch(57.7% 0.245 27.325); }
 .dark .bg-red-700, .dark .hover\:bg-red-700:hover { background-color: oklch(50.5% 0.213 27.518); }
 .dark .bg-green-600 { background-color: oklch(62.7% 0.194 149.214); }
@@ -491,13 +602,6 @@ button {
 .dark .bg-teal-600 { background-color: oklch(60% 0.118 184.704); }
 .dark .bg-pink-600 { background-color: oklch(59.2% 0.249 0.584); }
 .dark .bg-orange-600 { background-color: oklch(64.6% 0.222 41.116); }
-/* Fixed-hex backgrounds (page, panels) and their hover: variants (inbox rows, mailbox selector) */
-.dark .bg-\[\#f6f8fc\], .dark .bg-\[\#f7f9fc\] { background-color: #202124; }
-.dark .bg-\[\#f2f6fc\], .dark .bg-\[\#f1f4fa\], .dark .bg-\[\#f0f3f9\] { background-color: #303134; }
-.dark .bg-\[\#eef3fb\], .dark .bg-\[\#eaf1fb\], .dark .bg-\[\#e6ecf6\] { background-color: #383a3e; }
-.dark .hover\:bg-\[\#f2f6fc\]:hover,
-.dark .bg-\[\#f2f6fc\] { background-color: #35363a; }
-.dark .hover\:bg-\[\#e6ecf6\]:hover { background-color: #3c4043; }
 /* Soft shadows turn dark */
 .dark .shadow-neutral-200, .dark .shadow-neutral-300 { --tw-shadow-color: rgb(0 0 0 / 0.6); }
 /* HTML emails assume a white background: keep them on light "paper" inside the dark theme */

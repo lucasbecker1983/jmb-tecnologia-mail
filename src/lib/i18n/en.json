@@ -345,7 +345,7 @@
 	"template.saveFailed": "Could not save template",
 	"recipient.remove": "Remove {address}",
 	"search.mail": "Search mail",
-	"search.mailHint": "Search mail (press / to focus)",
+	"search.mailHint": "Search mail",
 	"search.clear": "Clear search",
 	"search.openPalette": "Open Command Palette (⌘K)",
 	"notification.newEmail": "New email",
