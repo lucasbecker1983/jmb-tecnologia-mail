@@ -3,6 +3,11 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.05-2
+
+- **Página Sobre** em Configurações (`/settings/about`), aberta a todos os usuários: produto, versão, "Desenvolvido por JMB Tecnologia", a licença (baseado no Mailflare, GNU AGPLv3) e o endereço do código-fonte desta versão.
+- O link "Código-fonte" saiu do rodapé da barra lateral. O "JMB Tecnologia Mail v…" do rodapé agora leva à página Sobre, que é onde fica a oferta do código exigida pela AGPLv3 (seção 13). Não remover esse caminho.
+
 ## v2026.12.05-1
 
 - **Envio sem contagem regressiva.** Ao enviar, o e-mail sai na hora e aparece só "E-mail enviado!", sem o aviso "Enviando em 15s" com Desfazer/Enviar agora. A opção "Desfazer envio" saiu de Configurações → Escrever. O envio agendado continua igual, com o botão de cancelar.

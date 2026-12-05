@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { APP_VERSION } from "@/lib/app-version";
 import { useSidebar } from "./sidebar-state";
 import { useShortcuts } from "./shortcuts";
@@ -34,27 +35,16 @@ export function SidebarFooter() {
   );
 }
 
-/** Product credit and AGPL source link, shared by the mail and Drive sidebars. */
+/**
+ * Product credit, shared by the mail and Drive sidebars. It leads to the About page,
+ * which carries the AGPLv3 source offer; keep this path to it.
+ */
 export function PoweredBy({ className = "px-1" }: { className?: string }) {
 	return (
       <p className={`${className} text-[11px] text-neutral-500`}>
-        <a
-          href="https://jmbtecnologia.com.br"
-          target="_blank"
-          className="hover:underline text-neutral-500"
-          rel="noreferrer"
-        >
+        <Link href="/settings/about" className="hover:underline text-neutral-500">
           JMB Tecnologia Mail v{APP_VERSION}
-        </a>
-        {" · "}
-        <a
-          href="https://github.com/lucasbecker1983/jmb-tecnologia-mail"
-          target="_blank"
-          className="hover:underline text-neutral-500"
-          rel="noreferrer"
-        >
-          Código-fonte
-        </a>
+        </Link>
       </p>
 	);
 }

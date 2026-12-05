@@ -46,6 +46,10 @@ export const settingsNavSections: SettingsNavSection[] = [
 				href: "/settings/export",
 				labelKey: "settings.nav.export",
 			},
+			{
+				href: "/settings/about",
+				labelKey: "settings.nav.about",
+			},
 		],
 	},
 ];
