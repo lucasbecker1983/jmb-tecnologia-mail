@@ -3,6 +3,10 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.05-1
+
+- **Envio sem contagem regressiva.** Ao enviar, o e-mail sai na hora e aparece só "E-mail enviado!", sem o aviso "Enviando em 15s" com Desfazer/Enviar agora. A opção "Desfazer envio" saiu de Configurações → Escrever. O envio agendado continua igual, com o botão de cancelar.
+
 ## v2026.12.04-1
 
 - **Menos erros 1102 (limite de CPU do plano grátis).** A raiz `/` agora é respondida direto pelo Worker, antes de renderizar qualquer coisa ou consultar o banco: 307 para `/inbox` quando existe o cookie `ep_session`, senão para `/login`. A sessão continua sendo validada de verdade na `/inbox`, que manda sessão inválida para o login.

@@ -244,7 +244,7 @@
 	"compose.error.attachmentSize": "Each attachment must be {max} MB or smaller",
 	"compose.error.totalSize": "Attachments must total {max} MB or less",
 	"compose.scheduled": "Message scheduled",
-	"compose.sent": "Message sent",
+	"compose.sent": "Email sent!",
 	"compose.sentSubject": "Sent “{subject}”",
 	"compose.sendingIn": "Sending “{subject}” in {seconds}s",
 	"compose.sendingSubject": "Sending “{subject}”...",

@@ -249,7 +249,7 @@
 	"compose.error.attachmentSize": "Cada anexo deve ter {max} MB ou menos",
 	"compose.error.totalSize": "Os anexos devem somar {max} MB ou menos",
 	"compose.scheduled": "Mensagem agendada",
-	"compose.sent": "Mensagem enviada",
+	"compose.sent": "E-mail enviado!",
 	"compose.sendingIn": "Enviando “{subject}” em {seconds} s",
 	"compose.sendingSubject": "Enviando “{subject}”…",
 	"compose.sentSubject": "“{subject}” enviado",

@@ -408,7 +408,6 @@ export function ComposeForm({
 					threading: threading ?? undefined,
 					draftId,
 					scheduledAt,
-					undoSend: true,
 					trackOpens,
 					followUpDays,
 				}),
