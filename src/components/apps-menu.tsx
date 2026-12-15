@@ -25,7 +25,7 @@ export function AppsMenu({ user }: AppsMenuProps) {
 			<button
 				type="button"
 				onClick={() => setOpen((value) => !value)}
-				className="flex h-10 w-10 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200"
+				className="apps-menu-trigger flex h-10 w-10 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200"
 				aria-label={t("account.openApps")}
 				aria-expanded={open}
 			>

@@ -3,6 +3,13 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-8
+
+- **Barra fixa no rodapé do celular** (e do aplicativo instalado), com E-mail, Agenda, Escrever, Arquivos e Menu. O E-mail mostra as não lidas da Entrada, e Escrever fica destacado no centro (azul-noite no tema claro, claro no escuro). Ela substitui, no celular, o botão flutuante Escrever, o ☰ e a grade de apps do topo. Aparece em E-mail, Agenda e Arquivos, e some quando uma mensagem está aberta, dando lugar à barra Responder/Encaminhar. Agenda e Arquivos só aparecem se estiverem liberados para o usuário.
+- **Menu da conta não é mais cortado no celular:** ele tinha largura fixa de 360 px, e agora ocupa a largura da tela com margem dos dois lados.
+- O logotipo do topo ganhou margem à esquerda, já que o ☰ saiu.
+- No computador nada muda.
+
 ## v2026.12.14-7
 
 - **O produto agora se chama JMB Mail**, como o Gmail se chama Gmail. O nome mudou no aplicativo instalado (manifest), no rodapé, na página Sobre, nos textos das telas, no remetente dos e-mails do sistema e nas notificações. Continua "Desenvolvido por JMB Tecnologia".

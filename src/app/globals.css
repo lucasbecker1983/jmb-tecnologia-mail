@@ -133,8 +133,30 @@ pre {
 		height: 20px;
 	}
 }
-body[data-reply-bar] .compose-fab {
+/* Escrever no centro da barra do rodapé: azul-noite no tema claro, claro no escuro. */
+.tab-compose {
+	background: var(--night);
+	color: #ffffff;
+}
+.dark .tab-compose {
+	background: #dfe6f2;
+	color: #1b2340;
+}
+
+body[data-reply-bar] .compose-fab,
+body[data-reply-bar] .mobile-tab-bar {
 	display: none;
+}
+/* Telas com a barra do rodapé: o menu (☰) e a grade de apps do topo moram nela no celular. */
+@media (max-width: 767px) {
+	.has-tab-bar [data-mobile-menu],
+	.has-tab-bar .apps-menu-trigger {
+		display: none;
+	}
+	/* Sem o ☰, o logotipo vira o primeiro item do topo e precisa da margem que era do botão. */
+	.has-tab-bar [data-mobile-menu] + a {
+		margin-left: 0.5rem;
+	}
 }
 
 /* Botão Escrever: a peça mais clara da barra, para ser achado sem procurar. */

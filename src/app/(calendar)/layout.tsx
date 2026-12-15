@@ -1,5 +1,6 @@
 "use client";
 
+import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { SkipToContent } from "@/components/skip-to-content";
 import { useEffect } from "react";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export default function CalendarLayout({ children }: { children: React.ReactNode
             <MailSearchProvider>
               <ShortcutsProvider>
                 <RouteTitle />
-              <div className="grid h-dvh grid-cols-[minmax(0,1fr)] overflow-hidden bg-page">
+              <div className="has-tab-bar grid h-dvh grid-cols-[minmax(0,1fr)] overflow-hidden bg-page">
                 <SkipToContent />
                 <SidebarAside className="md:hidden"><CalendarMobileUpcoming /></SidebarAside>
                 <div className="flex min-h-0 min-w-0 flex-col">
@@ -77,6 +78,7 @@ export default function CalendarLayout({ children }: { children: React.ReactNode
                       {assistantEnabled && <AgentPanel open={assistantVisible} fullSize={assistantFullSize} onToggleFullSize={() => setAssistantFullSize((current) => !current)} onClose={() => { setAssistantOpen(false); setAssistantFullSize(false); }} />}
                     </aside>
                   </div>
+                  <MobileTabBar />
                 </div>
                 <FloatingComposer />
               </div>

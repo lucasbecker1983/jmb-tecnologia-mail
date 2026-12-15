@@ -1,5 +1,6 @@
 "use client";
 
+import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { SkipToContent } from "@/components/skip-to-content";
 import { Suspense } from "react";
 import { AuthGuard } from "@/components/auth/auth-guard";
@@ -19,7 +20,7 @@ function DriveFrame({ children }: { children: React.ReactNode }) {
 	const { mobile, toggle } = useSidebar();
 	// Same grid and sidebar width as the dashboard, so the menu and the search line up and resizing carries over.
 	return (
-		<div className="grid h-dvh grid-cols-[minmax(0,1fr)] overflow-hidden bg-page transition-[grid-template-columns] md:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]" style={{ transitionDuration: "var(--sidebar-transition-duration)" }}>
+		<div className="has-tab-bar grid h-dvh grid-cols-[minmax(0,1fr)] overflow-hidden bg-page transition-[grid-template-columns] md:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]" style={{ transitionDuration: "var(--sidebar-transition-duration)" }}>
 			<SkipToContent />
 			<SidebarAside>
 				<div className="flex h-full min-h-0 flex-col">
@@ -35,6 +36,7 @@ function DriveFrame({ children }: { children: React.ReactNode }) {
 					<MailboxSelector />
 				</header>
 				<main id="main-content" tabIndex={-1} className="focus:outline-none min-h-0 min-w-0 flex-1 overflow-hidden md:pr-4">{children}</main>
+				<MobileTabBar />
 			</div>
 		</div>
 	);

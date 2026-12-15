@@ -1,5 +1,6 @@
 "use client";
 
+import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { PwaInstallBanner } from "@/components/pwa-install-banner";
 import { SkipToContent } from "@/components/skip-to-content";
 import { useEffect } from "react";
@@ -58,7 +59,7 @@ export default function DashboardLayout({
             <MailSearchProvider>
               <ShortcutsProvider>
                 <RouteTitle />
-                <div className="grid h-dvh grid-cols-[minmax(0,1fr)] overflow-hidden bg-page transition-[grid-template-columns] md:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]" style={{ transitionDuration: "var(--sidebar-transition-duration)" }}>
+                <div className="has-tab-bar grid h-dvh grid-cols-[minmax(0,1fr)] overflow-hidden bg-page transition-[grid-template-columns] md:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]" style={{ transitionDuration: "var(--sidebar-transition-duration)" }}>
                   <SkipToContent />
                   <SidebarAside>
                     <div className="h-full">
@@ -92,8 +93,9 @@ export default function DashboardLayout({
                         {assistantEnabled && <AgentPanel open={assistantVisible} fullSize={assistantFullSize} onToggleFullSize={() => setAssistantFullSize((current) => !current)} onClose={() => { setAssistantOpen(false); setAssistantFullSize(false); }} />}
                       </aside>
                     </div>
+                    <MobileTabBar />
                   </div>
-                  <FloatingComposer showButton />
+                  <FloatingComposer />
                   <UndoToasts />
                 </div>
               </ShortcutsProvider>
