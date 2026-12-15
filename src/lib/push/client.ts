@@ -20,6 +20,14 @@ function decodeBase64Url(value: string): Uint8Array {
 	return Uint8Array.from(binary, (char) => char.charCodeAt(0));
 }
 
+function sameServerKey(subscription: PushSubscription, publicKey: string): boolean {
+	const current = subscription.options?.applicationServerKey;
+	if (!current) return true;
+	const expected = decodeBase64Url(publicKey);
+	const bytes = new Uint8Array(current);
+	return bytes.length === expected.length && bytes.every((value, index) => value === expected[index]);
+}
+
 export function browserSupportsPush(): boolean {
 	return (
 		typeof window !== "undefined" &&
@@ -75,7 +83,11 @@ export async function getPushState(): Promise<{
 		loadPushConfig(),
 		registerMailflareServiceWorker(),
 	]);
-	const subscription = await registration.pushManager.getSubscription();
+	let subscription = await registration.pushManager.getSubscription();
+	if (subscription && config.publicKey && !sameServerKey(subscription, config.publicKey)) {
+		await subscription.unsubscribe().catch(() => false);
+		subscription = null;
+	}
 	if (subscription && config.enabled && Notification.permission === "granted") {
 		await saveSubscription(subscription);
 	}
@@ -96,7 +108,13 @@ export async function enablePushNotifications(): Promise<void> {
 	if (!config.enabled || !config.publicKey) throw new Error("Push notifications are not configured on this server");
 
 	const registration = await registerMailflareServiceWorker();
+	await navigator.serviceWorker.ready;
 	let subscription = await registration.pushManager.getSubscription();
+	// Inscrição feita com outra chave do servidor (chaves trocadas): o serviço de push recusaria os avisos.
+	if (subscription && !sameServerKey(subscription, config.publicKey)) {
+		await subscription.unsubscribe().catch(() => false);
+		subscription = null;
+	}
 	if (!subscription) {
 		subscription = await registration.pushManager.subscribe({
 			userVisibleOnly: true,
@@ -134,6 +152,7 @@ export async function hasActivePushSubscription(): Promise<boolean> {
 		navigator.serviceWorker.getRegistration("/"),
 		loadPushConfig(),
 	]);
-	if (!config.enabled) return false;
-	return !!(await registration?.pushManager.getSubscription());
+	if (!config.enabled || !config.publicKey) return false;
+	const subscription = await registration?.pushManager.getSubscription();
+	return !!subscription && sameServerKey(subscription, config.publicKey);
 }

@@ -112,7 +112,13 @@ export function isSupportedPushEndpoint(endpoint: string): boolean {
 	try {
 		const url = new URL(endpoint);
 		if (url.protocol !== "https:") return false;
-		return PUSH_ENDPOINT_HOSTS.has(url.hostname) || url.hostname.endsWith(".notify.windows.com");
+		const host = url.hostname;
+		// Só serviços de push conhecidos (o servidor faz requisições para este endereço).
+		return PUSH_ENDPOINT_HOSTS.has(host)
+			|| host.endsWith(".notify.windows.com")
+			|| host.endsWith(".googleapis.com")
+			|| host.endsWith(".push.apple.com")
+			|| host.endsWith(".push.services.mozilla.com");
 	} catch {
 		return false;
 	}

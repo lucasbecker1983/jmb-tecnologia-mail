@@ -58,8 +58,9 @@ export function PushOptInBanner() {
 		try {
 			await enablePushNotifications();
 			setVisible(false);
-		} catch {
-			setError(Notification.permission === "denied" ? t("pushOptIn.denied") : t("pushOptIn.failed"));
+		} catch (cause) {
+			const detail = cause instanceof Error ? cause.message : String(cause);
+			setError(Notification.permission === "denied" ? t("pushOptIn.denied") : `${t("pushOptIn.failed")} (${detail})`);
 		} finally {
 			setBusy(false);
 		}

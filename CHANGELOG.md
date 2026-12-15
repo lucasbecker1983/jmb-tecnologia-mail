@@ -3,6 +3,10 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.15-1
+
+- **Notificação no celular:** a inscrição do aparelho não chegava a ser salva, e o servidor ficava sem ninguém para avisar. Agora o celular refaz a inscrição sozinho quando ela foi criada com outra chave do servidor e espera o service worker ficar pronto antes de se inscrever. O servidor passou a aceitar todos os endereços de notificação do Google, da Apple e da Mozilla, e quando a ativação falha o cartão mostra o motivo.
+
 ## v2026.12.14-9
 
 - **Ícone novo do JMB Mail:** um "M" que também é envelope, com a fita da marca (azul → verde → violeta), volume leve (brilho, sombra e dobra nas junções) e fundo azul-noite. Desenhado em vetor e exportado em 4096 px; o original fica em `docs/marca/`. Vale para o aplicativo instalado (Android e iPhone), a aba do navegador e o topo do app.
