@@ -74,3 +74,26 @@ export async function promptPwaInstall(): Promise<boolean> {
 	const choice = await event.userChoice;
 	return choice.outcome === "accepted";
 }
+
+/**
+ * Celular com a opção "Versão para computador" do navegador ligada: a página é desenhada
+ * numa largura de monitor (~980 px) e encolhida na tela, e o navegador só cria um atalho
+ * em vez de instalar. Sinal usado: tela de toque e página bem mais larga que a tela física
+ * na orientação atual. Se o navegador mentir também a largura da tela, o aviso só não aparece.
+ */
+function desktopModeSnapshot(): boolean {
+	if (typeof window === "undefined") return false;
+	if (navigator.maxTouchPoints < 1 || !window.matchMedia("(pointer: coarse)").matches) return false;
+	const landscape = window.matchMedia("(orientation: landscape)").matches;
+	const screenWidth = landscape ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+	return screenWidth < 600 && window.innerWidth > screenWidth * 1.5;
+}
+
+function subscribeResize(listener: () => void) {
+	window.addEventListener("resize", listener);
+	return () => window.removeEventListener("resize", listener);
+}
+
+export function useDesktopModeOnPhone(): boolean {
+	return useSyncExternalStore(subscribeResize, desktopModeSnapshot, () => false);
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { APP_VERSION } from "@/lib/app-version";
 import { Download } from "@/components/icons";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { IosInstallDialog } from "./pwa-install-banner";
 import { promptPwaInstall, usePwaInstall } from "./pwa-install-utils";
 import { useSidebar } from "./sidebar-state";
 import { useShortcuts } from "./shortcuts";
@@ -74,19 +74,7 @@ function InstallAppButton() {
 				<Download className="h-5 w-5 shrink-0" />
 				{t("pwa.install")}
 			</button>
-			<Dialog open={iosHelpOpen} onOpenChange={setIosHelpOpen}>
-				<DialogContent>
-					<DialogHeader>
-						<DialogTitle>{t("pwa.iosTitle")}</DialogTitle>
-						<DialogDescription>{t("pwa.iosDescription")}</DialogDescription>
-					</DialogHeader>
-					<ol className="list-decimal space-y-2 pl-5 text-sm text-neutral-800">
-						<li>{t("pwa.iosStep1")}</li>
-						<li>{t("pwa.iosStep2")}</li>
-						<li>{t("pwa.iosStep3")}</li>
-					</ol>
-				</DialogContent>
-			</Dialog>
+			<IosInstallDialog open={iosHelpOpen} onOpenChange={setIosHelpOpen} />
 		</>
 	);
 }

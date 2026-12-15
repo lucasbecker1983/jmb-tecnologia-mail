@@ -3,6 +3,11 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-3
+
+- **Aviso de "Versão para computador" no celular.** Quando o navegador do celular está com essa opção ligada, o webmail aparece em miniatura e o Chrome só cria um atalho em vez de instalar. Agora o topo da caixa de entrada mostra um aviso grande explicando como desligar e reinstalar. O aviso só aparece em tela de toque quando a página está bem mais larga que a tela.
+- **Convite para instalar o aplicativo.** No celular, se o webmail ainda não está instalado, aparece um cartão "Instale o JMB Mail" com o botão Instalar. No Android, abre o aviso do navegador; no iPhone, o passo a passo do Safari. Some depois de instalado, e "Agora não" esconde por 14 dias.
+
 ## v2026.12.14-2
 
 - Correção da tela "Sem conexão": em produção, o endereço `/offline.html` redireciona para `/offline`, e uma resposta redirecionada não pode abrir uma página. O service worker agora guarda `/offline` direto (cache renovado).

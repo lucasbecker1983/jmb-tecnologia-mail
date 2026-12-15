@@ -1,0 +1,108 @@
+"use client";
+
+import { useState } from "react";
+import { Download, Smartphone, X } from "@/components/icons";
+import { useLanguage } from "@/components/language-provider";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { promptPwaInstall, useDesktopModeOnPhone, usePwaInstall } from "./pwa-install-utils";
+
+const DISMISS_KEY = "jmb-pwa-install-dispensado";
+const DISMISS_DAYS = 14;
+
+function wasDismissedRecently(): boolean {
+	try {
+		const at = Number(window.localStorage.getItem(DISMISS_KEY));
+		return at > 0 && Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+	} catch {
+		return false;
+	}
+}
+
+/** iPhone has no install prompt: these are the Safari steps, shared by the banner and the side menu. */
+export function IosInstallDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+	const { t } = useLanguage();
+	return (
+		<Dialog open={open} onOpenChange={onOpenChange}>
+			<DialogContent>
+				<DialogHeader>
+					<DialogTitle>{t("pwa.iosTitle")}</DialogTitle>
+					<DialogDescription>{t("pwa.iosDescription")}</DialogDescription>
+				</DialogHeader>
+				<ol className="list-decimal space-y-2 pl-5 text-sm text-neutral-800">
+					<li>{t("pwa.iosStep1")}</li>
+					<li>{t("pwa.iosStep2")}</li>
+					<li>{t("pwa.iosStep3")}</li>
+				</ol>
+			</DialogContent>
+		</Dialog>
+	);
+}
+
+/**
+ * Top of the mail pages on a phone.
+ * - Phone in the browser's "desktop site" mode: says how to turn it off (the page is drawn at
+ *   monitor width and the browser only makes a shortcut), with oversized text because the
+ *   whole page is shrunk to fit.
+ * - App not installed: offers to install it. Nothing shows once installed (the browser stops
+ *   offering it and the app runs full screen), and "Agora não" hides it for 14 days.
+ */
+export function PwaInstallBanner() {
+	const { t } = useLanguage();
+	const state = usePwaInstall();
+	const desktopMode = useDesktopModeOnPhone();
+	const [dismissed, setDismissed] = useState(() => typeof window !== "undefined" && wasDismissedRecently());
+	const [iosHelpOpen, setIosHelpOpen] = useState(false);
+
+	if (desktopMode) {
+		return (
+			<div role="alert" className="mx-4 mb-4 flex items-start gap-5 rounded-3xl bg-amber-50 p-7 text-amber-950 ring-1 ring-amber-200">
+				<Smartphone className="mt-1 h-14 w-14 shrink-0" />
+				<div className="min-w-0">
+					<p className="text-4xl font-semibold leading-tight">{t("pwa.desktopModeTitle")}</p>
+					<p className="mt-3 text-3xl leading-snug">{t("pwa.desktopModeText")}</p>
+				</div>
+			</div>
+		);
+	}
+
+	if (state === "none" || dismissed) return null;
+
+	function dismiss() {
+		try {
+			window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
+		} catch {
+			// Private mode without storage: hide it for this visit only.
+		}
+		setDismissed(true);
+	}
+
+	return (
+		<>
+			<div className="mx-3 mb-3 flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-neutral-200 md:hidden">
+				<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--night)] text-white">
+					<Download className="h-5 w-5" />
+				</span>
+				<div className="min-w-0 flex-1">
+					<p className="text-sm font-semibold text-neutral-900">{t("pwa.bannerTitle")}</p>
+					<p className="text-xs text-neutral-600">{t("pwa.bannerText")}</p>
+				</div>
+				<button
+					type="button"
+					onClick={() => (state === "prompt" ? void promptPwaInstall() : setIosHelpOpen(true))}
+					className="min-h-10 shrink-0 rounded-full bg-blue-600 px-4 text-sm font-semibold text-white active:bg-blue-700"
+				>
+					{t("pwa.bannerAction")}
+				</button>
+				<button
+					type="button"
+					onClick={dismiss}
+					aria-label={t("pwa.bannerDismiss")}
+					className="-mr-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-neutral-500 active:bg-neutral-100"
+				>
+					<X className="h-5 w-5" />
+				</button>
+			</div>
+			<IosInstallDialog open={iosHelpOpen} onOpenChange={setIosHelpOpen} />
+		</>
+	);
+}
