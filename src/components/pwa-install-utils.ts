@@ -50,12 +50,14 @@ export function isIos(): boolean {
 	return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 }
 
-export type PwaInstallState = "prompt" | "ios" | "none";
+export type PwaInstallState = "prompt" | "ios" | "android" | "none";
 
 function snapshot(): PwaInstallState {
 	if (installed || isStandalone()) return "none";
 	if (deferredPrompt) return "prompt";
 	if (isIos()) return "ios";
+	// Android whose browser has not offered (yet): the banner explains the menu path instead.
+	if (/android/i.test(navigator.userAgent)) return "android";
 	return "none";
 }
 

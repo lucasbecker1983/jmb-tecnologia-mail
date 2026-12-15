@@ -18,20 +18,24 @@ function wasDismissedRecently(): boolean {
 	}
 }
 
-/** iPhone has no install prompt: these are the Safari steps, shared by the banner and the side menu. */
-export function IosInstallDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+/**
+ * Manual install steps, shared by the banner and the side menu: Safari's on iPhone (it has no
+ * install prompt), Chrome's menu on Android when the browser has not offered the prompt.
+ */
+export function IosInstallDialog({ open, onOpenChange, android = false }: { open: boolean; onOpenChange: (open: boolean) => void; android?: boolean }) {
 	const { t } = useLanguage();
+	const k = android ? "pwa.android" : "pwa.ios";
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>{t("pwa.iosTitle")}</DialogTitle>
-					<DialogDescription>{t("pwa.iosDescription")}</DialogDescription>
+					<DialogTitle>{t(`${k}Title`)}</DialogTitle>
+					<DialogDescription>{t(`${k}Description`)}</DialogDescription>
 				</DialogHeader>
 				<ol className="list-decimal space-y-2 pl-5 text-sm text-neutral-800">
-					<li>{t("pwa.iosStep1")}</li>
-					<li>{t("pwa.iosStep2")}</li>
-					<li>{t("pwa.iosStep3")}</li>
+					<li>{t(`${k}Step1`)}</li>
+					<li>{t(`${k}Step2`)}</li>
+					<li>{t(`${k}Step3`)}</li>
 				</ol>
 			</DialogContent>
 		</Dialog>
@@ -102,7 +106,7 @@ export function PwaInstallBanner() {
 					<X className="h-5 w-5" />
 				</button>
 			</div>
-			<IosInstallDialog open={iosHelpOpen} onOpenChange={setIosHelpOpen} />
+			<IosInstallDialog open={iosHelpOpen} onOpenChange={setIosHelpOpen} android={state === "android"} />
 		</>
 	);
 }

@@ -7,12 +7,15 @@ export default function manifest(): MetadataRoute.Manifest {
 		description: "E-mail, agenda e arquivos da JMB Tecnologia.",
 		lang: "pt-BR",
 		dir: "ltr",
-		id: "/",
+		// Identidade nova (14/12): celulares que guardaram o atalho antigo achavam que o app
+		// já estava instalado e não ofereciam instalar. Não trocar de novo sem motivo: muda o
+		// app instalado de todo mundo.
+		id: "/jmb-mail",
 		scope: "/",
-		start_url: "/inbox",
+		start_url: "/inbox?app=pwa",
 		display: "standalone",
 		orientation: "portrait",
-		background_color: "#1b2340",
+		background_color: "#04163c",
 		theme_color: "#eef1f6",
 		categories: ["productivity", "business"],
 		icons: [

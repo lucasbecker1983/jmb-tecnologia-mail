@@ -3,6 +3,12 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-6
+
+- **Ícone do aplicativo com o logotipo do JMB Mail** (o mesmo do topo do webmail). No Android e no iPhone, o logotipo ocupa o ícone inteiro, sem moldura dupla. A tela de abertura usa o azul-noite do logotipo.
+- **Nova identidade do aplicativo no manifest** (`id` `/jmb-mail`, início em `/inbox?app=pwa`). Celulares que guardaram o atalho antigo achavam que o app já estava instalado e não ofereciam instalar de novo.
+- **Android sem aviso do Chrome:** o cartão "Instale o JMB Mail" aparece mesmo assim, com o passo a passo pelo menu ⋮ → Instalar app. Quando o Chrome oferece a instalação, o botão abre direto o aviso dele, como antes.
+
 ## v2026.12.14-5
 
 - **Aplicativo instalável de verdade no Android.** O link do manifest (`<link rel="manifest">`) e as tags de aplicativo chegavam no fim da página, dentro do `<body>`, porque os metadados do sistema são enviados em partes. O Chrome só lê o manifest dentro do `<head>`. Por isso ele nunca oferecia "Instalar app": criava só um atalho em tela cheia, com a faixa do navegador (título e endereço) por cima. Agora o manifest, o ícone do iPhone e as tags de aplicativo vão fixos no `<head>`. Conferido no próprio Chrome: antes ele não achava manifest nenhum, agora acha e não aponta nenhum erro de instalação.
