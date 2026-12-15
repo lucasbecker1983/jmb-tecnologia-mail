@@ -3,6 +3,10 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-2
+
+- Correção da tela "Sem conexão": em produção, o endereço `/offline.html` redireciona para `/offline`, e uma resposta redirecionada não pode abrir uma página. O service worker agora guarda `/offline` direto (cache renovado).
+
 ## v2026.12.14-1
 
 Webmail usável no celular e instalável como aplicativo (PWA).

@@ -1,8 +1,10 @@
 // Tela "sem internet" do aplicativo instalado. Só esta página estática fica guardada:
 // nenhuma resposta da API nem página com e-mail é guardada, para que um celular
 // compartilhado nunca mostre a caixa de outra pessoa.
-const OFFLINE_CACHE = "jmb-offline-v1";
-const OFFLINE_URL = "/offline.html";
+// The host serves public/offline.html at /offline (/offline.html answers with a redirect, and a
+// redirected response cannot answer a navigation), so the clean path is the one cached.
+const OFFLINE_CACHE = "jmb-offline-v2";
+const OFFLINE_URL = "/offline";
 
 self.addEventListener("install", (event) => {
 	console.log("[sw] installed, activating immediately");
