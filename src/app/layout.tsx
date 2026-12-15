@@ -69,6 +69,15 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 				<script dangerouslySetInnerHTML={{ __html: sidebarBootstrapScript }} />
 				<script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
 				<link rel="icon" href="/api/branding/icon"></link>
+				{/* Tags de aplicativo fixas no <head>: os metadados gerados chegam depois, dentro do <body>,
+				    e o Chrome só lê o manifest no <head>. Sem isto ele não instala o app, só cria um atalho
+				    com a barra do navegador por cima; o iPhone também procura os ícones aqui. */}
+				<link rel="manifest" href="/manifest.webmanifest" />
+				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+				<meta name="mobile-web-app-capable" content="yes" />
+				<meta name="apple-mobile-web-app-capable" content="yes" />
+				<meta name="apple-mobile-web-app-title" content="JMB Mail" />
+				<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 			</head>
 			<body className={`${uiFont.variable} ${geistMono.variable} antialiased`}>
 				<LanguageProvider initialLocale={locale} initialMessages={messages}><Providers initialBranding={branding}>{children}</Providers></LanguageProvider>

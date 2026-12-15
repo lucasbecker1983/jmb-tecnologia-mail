@@ -3,6 +3,10 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-5
+
+- **Aplicativo instalável de verdade no Android.** O link do manifest (`<link rel="manifest">`) e as tags de aplicativo chegavam no fim da página, dentro do `<body>`, porque os metadados do sistema são enviados em partes. O Chrome só lê o manifest dentro do `<head>`. Por isso ele nunca oferecia "Instalar app": criava só um atalho em tela cheia, com a faixa do navegador (título e endereço) por cima. Agora o manifest, o ícone do iPhone e as tags de aplicativo vão fixos no `<head>`. Conferido no próprio Chrome: antes ele não achava manifest nenhum, agora acha e não aponta nenhum erro de instalação.
+
 ## v2026.12.14-4
 
 - **Esvaziar Lixeira no celular.** O botão já existia, mas no celular aparecia só como um ícone no fim de uma linha que passava da tela. Agora Lixeira e Spam têm uma faixa no topo com o botão "Esvaziar" escrito, no mesmo estilo do Gmail. No computador nada muda.
