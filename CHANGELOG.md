@@ -3,6 +3,17 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-9
+
+- **Ícone novo do JMB Mail:** um "M" que também é envelope, com a fita da marca (azul → verde → violeta), volume leve (brilho, sombra e dobra nas junções) e fundo azul-noite. Desenhado em vetor e exportado em 4096 px; o original fica em `docs/marca/`. Vale para o aplicativo instalado (Android e iPhone), a aba do navegador e o topo do app.
+- **Notificação de e-mail novo no celular:** a Entrada mostra o cartão "Avisar quando chegar e-mail" com o botão Ativar enquanto a permissão não foi dada. No iPhone ele aparece só com o app instalado na tela inicial, que é quando o iOS permite. A notificação chega com o app fechado, em português ("Novo e-mail"), e na barra de status do Android aparece o M branco em vez de um quadrado cinza.
+- **Agenda no celular:** a semana inteira cabe na tela, sem rolar para os lados. Os números dos dias ficaram menores, com o dia de hoje num círculo azul, e a coluna das horas ficou mais estreita. A grade abre perto da hora atual e mostra uma linha no horário de agora. O botão central da barra cria um evento, o botão "Novo evento" do topo saiu e ‹ › ▾ ficaram mais leves.
+- Em **Arquivos**, o botão central da barra abre "Enviar arquivo" e "Nova pasta".
+- **Traduções:** mais de 100 textos que ainda apareciam em inglês, em Contatos, lembretes da Agenda, importações, regras de encaminhamento, cancelamento de inscrição, avisos de anexo, assistente e permissões.
+- **Contatos:** o botão "Novo contato" fica acima da barra do rodapé, e as linhas ficaram mais justas para o nome caber.
+- **Contas (admin):** o nome aparece inteiro, com a etiqueta "Administrador principal" embaixo.
+- **Backups:** o botão vai para baixo do texto no celular.
+
 ## v2026.12.14-8
 
 - **Barra fixa no rodapé do celular** (e do aplicativo instalado), com E-mail, Agenda, Escrever, Arquivos e Menu. O E-mail mostra as não lidas da Entrada, e Escrever fica destacado no centro (azul-noite no tema claro, claro no escuro). Ela substitui, no celular, o botão flutuante Escrever, o ☰ e a grade de apps do topo. Aparece em E-mail, Agenda e Arquivos, e some quando uma mensagem está aberta, dando lugar à barra Responder/Encaminhar. Agenda e Arquivos só aparecem se estiverem liberados para o usuário.

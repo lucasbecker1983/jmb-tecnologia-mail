@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		start_url: "/inbox?app=pwa",
 		display: "standalone",
 		orientation: "portrait",
-		background_color: "#04163c",
+		background_color: "#18213f",
 		theme_color: "#eef1f6",
 		categories: ["productivity", "business"],
 		icons: [

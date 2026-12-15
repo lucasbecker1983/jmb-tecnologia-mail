@@ -39,10 +39,10 @@ self.addEventListener("message", (event) => {
 });
 
 const DEFAULT_NOTIFICATION = {
-	title: "New email",
-	body: "You have a new message",
+	title: "Novo e-mail",
+	body: "Você recebeu uma mensagem",
 	icon: "/icon-192.png",
-	badge: "/icon-96.png",
+	badge: "/badge-96.png",
 	url: "/inbox",
 };
 

@@ -133,6 +133,42 @@ pre {
 		height: 20px;
 	}
 }
+/* Agenda: coluna das horas mais estreita no celular, e a linha do "agora" com o traço do envelope. */
+.cal-grid {
+	--cal-gutter: 64px;
+}
+@media (max-width: 767px) {
+	.cal-grid {
+		--cal-gutter: 40px;
+	}
+}
+.calendar-now {
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: 15;
+	height: 2px;
+	pointer-events: none;
+	background: linear-gradient(90deg, var(--v-blue), var(--v-green) 55%, var(--v-violet));
+}
+.calendar-now::before {
+	content: "";
+	position: absolute;
+	left: -5px;
+	top: -4px;
+	width: 10px;
+	height: 10px;
+	border-radius: 9999px;
+	background: var(--v-blue);
+}
+
+/* Botão principal flutuante ("Novo contato" etc.) sobe para ficar acima da barra do rodapé. */
+@media (max-width: 767px) {
+	.has-tab-bar .mobile-primary-action {
+		bottom: calc(6.25rem + env(safe-area-inset-bottom));
+	}
+}
+
 /* Escrever no centro da barra do rodapé: azul-noite no tema claro, claro no escuro. */
 .tab-compose {
 	background: var(--night);

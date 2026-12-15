@@ -3,7 +3,9 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, HardDrive, Mail, MailPlus, Menu } from "@/components/icons";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { CalendarDays, FolderPlus, HardDrive, Mail, MailPlus, Menu, Plus, UploadCloud } from "@/components/icons";
+import { DRIVE_NEW_FOLDER_EVENT, DRIVE_UPLOAD_EVENT } from "@/app/(drive)/drive-events";
 import { useCompose } from "@/components/compose/compose-context";
 import { getFolderNavCount } from "@/components/dashboard-nav-utils";
 import { useLanguage } from "@/components/language-provider";
@@ -18,6 +20,9 @@ import { useSidebar } from "./sidebar-state";
  * e a grade de apps do topo. Some enquanto a barra de resposta de uma mensagem aberta está
  * na tela (body[data-reply-bar], em globals.css). Fica no fluxo da página, não por cima.
  */
+/** Disparado pelo botão central na Agenda; a página da agenda abre um evento novo. */
+export const CALENDAR_NEW_EVENT = "jmb:calendar-new-event";
+
 export function MobileTabBar() {
 	const { t } = useLanguage();
 	const pathname = usePathname();
@@ -45,14 +50,30 @@ export function MobileTabBar() {
 				{left.map((tab) => <TabLink key={tab.href} {...tab} />)}
 				{left.length < 2 && <span aria-hidden="true" />}
 				<div className="flex items-start justify-center">
-					<button
-						type="button"
-						onClick={() => openComposer()}
-						aria-label={t("navigation.compose")}
-						className="tab-compose -mt-5 flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg ring-4 ring-[var(--color-page)] active:scale-95 motion-safe:transition-transform"
-					>
-						<MailPlus className="h-6 w-6" />
-					</button>
+					{/* O botão central cria o que a tela mostra: e-mail, evento ou arquivo. */}
+					{inDrive ? (
+						<DropdownMenu.Root>
+							<DropdownMenu.Trigger asChild>
+								<button type="button" aria-label={t("drive.new")} className={centerClass}>
+									<Plus className="h-6 w-6" />
+								</button>
+							</DropdownMenu.Trigger>
+							<DropdownMenu.Portal>
+								<DropdownMenu.Content side="top" align="center" sideOffset={10} className="z-[200] min-w-52 rounded-2xl border border-neutral-200 bg-white p-1.5 shadow-xl">
+									<DropdownMenu.Item className={menuItemClass} onSelect={() => window.dispatchEvent(new Event(DRIVE_UPLOAD_EVENT))}><UploadCloud className="h-5 w-5" />{t("drive.fileUpload")}</DropdownMenu.Item>
+									<DropdownMenu.Item className={menuItemClass} onSelect={() => window.dispatchEvent(new Event(DRIVE_NEW_FOLDER_EVENT))}><FolderPlus className="h-5 w-5" />{t("drive.newFolder")}</DropdownMenu.Item>
+								</DropdownMenu.Content>
+							</DropdownMenu.Portal>
+						</DropdownMenu.Root>
+					) : inCalendar ? (
+						<button type="button" onClick={() => window.dispatchEvent(new Event(CALENDAR_NEW_EVENT))} aria-label={t("calendar.newEvent")} className={centerClass}>
+							<Plus className="h-6 w-6" />
+						</button>
+					) : (
+						<button type="button" onClick={() => openComposer()} aria-label={t("navigation.compose")} className={centerClass}>
+							<MailPlus className="h-6 w-6" />
+						</button>
+					)}
 				</div>
 				{right.map((tab) => <TabLink key={tab.href} {...tab} />)}
 				{right.length < 1 && <span aria-hidden="true" />}
@@ -71,6 +92,9 @@ export function MobileTabBar() {
 		</nav>
 	);
 }
+
+const centerClass = "tab-compose -mt-5 flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg ring-4 ring-[var(--color-page)] active:scale-95 motion-safe:transition-transform";
+const menuItemClass = "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl px-3 text-sm font-medium text-neutral-800 outline-none data-[highlighted]:bg-neutral-100";
 
 function TabLink({ href, label, icon: Icon, active, badge }: { href: string; label: string; icon: typeof Mail; active: boolean; badge?: number }) {
 	return (

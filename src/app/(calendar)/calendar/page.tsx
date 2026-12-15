@@ -1,5 +1,6 @@
 "use client";
 
+import { CALENDAR_NEW_EVENT } from "@/components/mobile-tab-bar";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { confirmDestructive } from "@/components/ui/confirm-dialog";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -13,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { RouteLoadingBarPortal } from "@/components/route-loading-bar-portal";
 import { authFetch } from "@/lib/auth/client";
-import { formatUserDate, getUserTimeZone, parseUserDateTimeLocal } from "@/lib/time/utils";
+import { formatUserDate, getUserTimeZone, parseUserDateTimeLocal, zonedDateFields } from "@/lib/time/utils";
 import { normalizeCalendarColor } from "@/lib/calendar/colors";
 import { REMINDER_MINUTE_OPTIONS } from "@/lib/calendar/reminder-utils";
 import { DEFAULT_REPEAT_DAYS, parseCalendarRepeatDays } from "@/lib/calendar/recurrence";
@@ -181,6 +182,13 @@ export default function CalendarPage() {
     // Drop the param so picking the same event again re-opens it.
     router.replace("/calendar");
   }, [events, eventFromUrl]);
+
+  // Botão central da barra do rodapé (celular): cria um evento no dia visível.
+  useEffect(() => {
+    const onNewEvent = () => openNewEvent();
+    window.addEventListener(CALENDAR_NEW_EVENT, onNewEvent);
+    return () => window.removeEventListener(CALENDAR_NEW_EVENT, onNewEvent);
+  });
 
   function openNewEvent(day = visibleDate, startAt?: Date) {
     const start = startAt ? new Date(startAt) : defaultCalendarStart(day);
@@ -417,6 +425,17 @@ export default function CalendarPage() {
   const onEventDragEnd = useCallback(() => { setDraggedEvent(null); setDragPreview(null); }, []);
   const busy = pendingAction !== null;
   const activeEventId = draggedEvent?.id ?? resizingEvent?.id ?? null;
+  // Linha do "agora" e rolagem inicial: a semana e o dia abrem uma hora antes da hora atual.
+  const nowFields = zonedDateFields(new Date(currentTime), getUserTimeZone());
+  const nowTop = (nowFields.getUTCHours() - CALENDAR_START_HOUR + nowFields.getUTCMinutes() / 60) * CALENDAR_HOUR_HEIGHT;
+  const gridScrollRef = useRef<HTMLDivElement>(null);
+  const initialScrollTop = Math.max(0, nowTop - CALENDAR_HOUR_HEIGHT * 1.5);
+  useEffect(() => {
+    if (view === "month" || loading || !gridScrollRef.current) return;
+    gridScrollRef.current.scrollTop = initialScrollTop;
+    // Só ao abrir/trocar de visualização (depois de carregar): não puxar a rolagem de volta a cada minuto.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, loading]);
 
   return (
     <div className={clsx("flex h-full min-h-0 flex-col bg-page pl-3 max-md:pl-0 lg:flex-row transition-[gap] duration-200 ease-in-out motion-reduce:transition-none", minimal ? "gap-0" : "gap-3")}>
@@ -475,14 +494,14 @@ export default function CalendarPage() {
           </div>
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
-            <button type="button" aria-label={t(`calendar.previousView.${view}`)} onClick={() => setVisibleDate(view === "month" ? addMonths(visibleDate, -1) : addDays(visibleDate, view === "week" ? -7 : -1))} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-neutral-600 hover:bg-neutral-50"><ChevronLeft className="h-5 w-5" /></button>
-            <button type="button" aria-label={t(`calendar.nextView.${view}`)} onClick={() => setVisibleDate(view === "month" ? addMonths(visibleDate, 1) : addDays(visibleDate, view === "week" ? 7 : 1))} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-neutral-600 hover:bg-neutral-50"><ChevronRight className="h-5 w-5" /></button>
+            <button type="button" aria-label={t(`calendar.previousView.${view}`)} onClick={() => setVisibleDate(view === "month" ? addMonths(visibleDate, -1) : addDays(visibleDate, view === "week" ? -7 : -1))} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-neutral-600 hover:bg-neutral-50 max-md:h-9 max-md:w-9 max-md:bg-transparent"><ChevronLeft className="h-5 w-5" /></button>
+            <button type="button" aria-label={t(`calendar.nextView.${view}`)} onClick={() => setVisibleDate(view === "month" ? addMonths(visibleDate, 1) : addDays(visibleDate, view === "week" ? 7 : 1))} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-neutral-600 hover:bg-neutral-50 max-md:h-9 max-md:w-9 max-md:bg-transparent"><ChevronRight className="h-5 w-5" /></button>
             <button type="button" onClick={() => setVisibleDate(new Date())} className="h-10 rounded-full max-md:hidden bg-white px-4 text-sm font-medium text-neutral-700 hover:bg-neutral-50">{t("calendar.today")}</button>
             <div className="ml-1 flex items-center max-md:ml-0">
-              <Button disabled={pendingAction !== null} onClick={() => openNewEvent()} className={clsx("h-10 rounded-l-full rounded-r-none bg-blue-600 pl-4 pr-3 text-white hover:bg-blue-500")}><Plus className="h-5 w-5" />{t("calendar.newEvent")}</Button>
+              <Button disabled={pendingAction !== null} onClick={() => openNewEvent()} className={clsx("h-10 rounded-l-full rounded-r-none bg-blue-600 pl-4 pr-3 text-white hover:bg-blue-500 max-md:hidden")}><Plus className="h-5 w-5" />{t("calendar.newEvent")}</Button>
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger asChild>
-                  <button type="button" aria-label={t("calendar.options")} className="flex h-10 w-9 items-center justify-center rounded-l-none rounded-r-full border-l border-white/40 bg-blue-600 text-white hover:bg-blue-500"><ChevronDown className="h-5 w-5" /></button>
+                  <button type="button" aria-label={t("calendar.options")} className="flex h-10 w-9 items-center justify-center rounded-l-none rounded-r-full border-l border-white/40 bg-blue-600 text-white hover:bg-blue-500 max-md:w-9 max-md:rounded-full max-md:border-0 max-md:!bg-transparent max-md:!text-neutral-600 max-md:hover:!bg-neutral-100"><ChevronDown className="h-5 w-5" /></button>
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Portal>
                   <DropdownMenu.Content align="end" sideOffset={4} className="z-[130] min-w-48 rounded-xl border border-neutral-200 bg-white p-1 text-sm shadow-xl">
@@ -502,27 +521,27 @@ export default function CalendarPage() {
       <UpcomingSidebar events={events} onSelect={editEvent} />
 
       <section aria-busy={loading} className="min-h-0 min-w-0 flex-1 rounded-t-3xl bg-white flex flex-col overflow-hidden">
-        <div className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain">
+        <div ref={gridScrollRef} className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain">
           {view === "month" ? (
             <MonthGrid month={visibleDate} today={today} events={events} currentTime={currentTime}
               onSelectDay={(day) => openNewEvent(day)} onOpenDay={(day) => { setVisibleDate(day); setView("day"); }} onEdit={onEditEvent} />
           ) : (
-          <div className={clsx("w-full", view === "week" ? "min-w-190" : "min-w-90")}>
-            <div className="sticky top-0 z-30 grid h-14 border-b border-neutral-200 bg-white" style={{ gridTemplateColumns: `64px repeat(${days.length}, minmax(0, 1fr))` }}>
+          <div className={clsx("w-full", view === "week" ? "md:min-w-190" : "md:min-w-90")}>
+            <div className="cal-grid sticky top-0 z-30 grid h-16 border-b border-neutral-200 bg-white max-md:h-14" style={{ gridTemplateColumns: `var(--cal-gutter) repeat(${days.length}, minmax(0, 1fr))` }}>
               <div />
               {days.map((day) => (
-                <div key={dateKey(day)} className={`border-l border-neutral-100 px-3 py-2 text-xs ${dateKey(day) === dateKey(today) ? "text-blue-700" : "text-neutral-700"}`}>
-                  {formatUserDate(day, { weekday: "short" })}
-                  <span className="text-2xl block font-medium">
+                <div key={dateKey(day)} aria-current={dateKey(day) === dateKey(today) ? "date" : undefined} className={clsx("flex flex-col items-start justify-center gap-1 border-l border-neutral-100 px-3 max-md:items-center max-md:gap-0.5 max-md:px-0", dateKey(day) === dateKey(today) ? "text-blue-700" : "text-neutral-500")}>
+                  <span className="text-xs leading-none max-md:text-[11px]">{formatUserDate(day, { weekday: "short" })}</span>
+                  <span className={clsx("flex h-8 min-w-8 items-center justify-center rounded-full px-1 text-xl font-medium leading-none tabular-nums max-md:h-7 max-md:min-w-7 max-md:text-[15px]", dateKey(day) === dateKey(today) ? "bg-blue-600 text-white" : "text-neutral-900")}>
                     {formatUserDate(day, { day: "numeric" })}
                   </span>
                 </div>
               ))}
             </div>
-          <div className="grid" style={{ gridTemplateColumns: `64px repeat(${days.length}, minmax(0, 1fr))`, height: (CALENDAR_END_HOUR - CALENDAR_START_HOUR) * CALENDAR_HOUR_HEIGHT }}>
+          <div className="cal-grid grid" style={{ gridTemplateColumns: `var(--cal-gutter) repeat(${days.length}, minmax(0, 1fr))`, height: (CALENDAR_END_HOUR - CALENDAR_START_HOUR) * CALENDAR_HOUR_HEIGHT }}>
             <div className="relative">
               {Array.from({ length: CALENDAR_END_HOUR - CALENDAR_START_HOUR }, (_, index) => (
-                <span key={index} className={`absolute right-3 text-xs text-neutral-700 ${index === 0 ? "" : "-translate-y-1/2"}`} style={{ top: index * CALENDAR_HOUR_HEIGHT }}>{index % 2 == 0 ? null : formatHour(CALENDAR_START_HOUR + index)}</span>
+                <span key={index} className={`absolute right-3 text-[11px] tabular-nums text-neutral-500 max-md:right-1.5 ${index === 0 ? "" : "-translate-y-1/2"}`} style={{ top: index * CALENDAR_HOUR_HEIGHT }}>{index % 2 == 0 ? null : formatHour(CALENDAR_START_HOUR + index)}</span>
               ))}
             </div>
             {days.map((day) => (
@@ -541,6 +560,7 @@ export default function CalendarPage() {
                   if (draggedEvent) void moveEvent(draggedEvent, day, event.clientY - event.currentTarget.getBoundingClientRect().top - dragOffsetPixels.current);
                 }}
                 style={{ backgroundImage: "linear-gradient(to bottom, transparent calc(100% - 1px), var(--color-neutral-100) calc(100% - 1px))", backgroundSize: `100% ${CALENDAR_HOUR_HEIGHT}px` }}>
+                {dateKey(day) === dateKey(today) && <div aria-hidden="true" className="calendar-now" style={{ top: nowTop }} />}
                 <button type="button" aria-label={t("calendar.addEventOn", { date: formatUserDate(day, { dateStyle: "short" }) })} onClick={(event) => openNewEvent(day, dropStartForPosition(day, event.nativeEvent.offsetY))} className="absolute inset-0 z-0 cursor-crosshair" />
                 <DayEvents day={day} events={events} currentTime={currentTime} busy={busy} activeEventId={activeEventId}
                   onEdit={onEditEvent} onDragStart={onEventDragStart} onDragEnd={onEventDragEnd}

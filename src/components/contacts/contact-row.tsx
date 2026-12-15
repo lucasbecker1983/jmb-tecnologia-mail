@@ -15,7 +15,7 @@ export function ContactRow({ mailboxId, contact, onEmail, onEdit, onDelete }: Co
 	const label = contact.displayName ?? contact.email;
 
 	return (
-		<ListRow className={`${CONTACT_COLUMNS} group px-5 py-4 transition-colors hover:bg-blue-50/40`}>
+		<ListRow className={`${CONTACT_COLUMNS} group px-5 py-4 max-md:px-3 transition-colors hover:bg-blue-50/40`}>
 			<ContactAvatar
 				mailboxId={mailboxId}
 				address={contact.email}
@@ -39,7 +39,7 @@ export function ContactRow({ mailboxId, contact, onEmail, onEdit, onDelete }: Co
 					? formatUserDate(contact.lastSeenAt, { month: "short", day: "numeric", year: "numeric" })
 					: "—"}
 			</span>
-			<div className="flex shrink-0 items-center gap-1 max-sm:opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+			<div className="flex shrink-0 items-center gap-1 max-md:gap-0 max-sm:opacity-100 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
 				<Tooltip label={t("contacts.sendEmail", { name: label })}>
 					<Button
 						type="button"

@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Download, Smartphone, X } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PushOptInBanner } from "./push-opt-in-banner";
 import { promptPwaInstall, useDesktopModeOnPhone, usePwaInstall } from "./pwa-install-utils";
 
 const DISMISS_KEY = "jmb-pwa-install-dispensado";
@@ -69,7 +70,8 @@ export function PwaInstallBanner() {
 		);
 	}
 
-	if (state === "none" || dismissed) return null;
+	// Com o app instalado (ou o convite dispensado), o lugar fica para o pedido de notificação.
+	if (state === "none" || dismissed) return <PushOptInBanner />;
 
 	function dismiss() {
 		try {

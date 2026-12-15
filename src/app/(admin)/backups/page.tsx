@@ -114,7 +114,7 @@ export default function BackupsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 max-md:flex-col max-md:items-stretch max-md:gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-medium text-neutral-900">
             {t("backups.title")}
