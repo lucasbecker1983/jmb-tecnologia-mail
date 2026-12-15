@@ -8,4 +8,6 @@ export type ThreadMessageActionsProps = {
 	starOnly?: boolean;
 	detailsOpen?: boolean;
 	onToggleDetails?: () => void;
+	/** Phone only: a fixed bottom bar with Reply, Reply all and Forward for this message. */
+	mobileReplyBar?: boolean;
 };

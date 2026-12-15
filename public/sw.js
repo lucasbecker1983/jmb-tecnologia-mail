@@ -1,11 +1,35 @@
-self.addEventListener("install", () => {
+// Tela "sem internet" do aplicativo instalado. Só esta página estática fica guardada:
+// nenhuma resposta da API nem página com e-mail é guardada, para que um celular
+// compartilhado nunca mostre a caixa de outra pessoa.
+const OFFLINE_CACHE = "jmb-offline-v1";
+const OFFLINE_URL = "/offline.html";
+
+self.addEventListener("install", (event) => {
 	console.log("[sw] installed, activating immediately");
-	self.skipWaiting();
+	event.waitUntil(
+		caches.open(OFFLINE_CACHE)
+			.then((cache) => cache.add(new Request(OFFLINE_URL, { cache: "reload" })))
+			// Never block the update over the offline page.
+			.catch((error) => console.warn("[sw] offline page not cached", error))
+			.finally(() => self.skipWaiting()),
+	);
+});
+
+// Only page navigations, and only when the network fails: everything else goes straight to the network.
+self.addEventListener("fetch", (event) => {
+	if (event.request.mode !== "navigate") return;
+	event.respondWith(
+		fetch(event.request).catch(async () => (await caches.match(OFFLINE_URL)) ?? Response.error()),
+	);
 });
 
 self.addEventListener("activate", (event) => {
 	console.log("[sw] activated, claiming clients");
-	event.waitUntil(self.clients.claim());
+	event.waitUntil((async () => {
+		const names = await caches.keys();
+		await Promise.all(names.filter((name) => name.startsWith("jmb-offline-") && name !== OFFLINE_CACHE).map((name) => caches.delete(name)));
+		await self.clients.claim();
+	})());
 });
 
 self.addEventListener("message", (event) => {

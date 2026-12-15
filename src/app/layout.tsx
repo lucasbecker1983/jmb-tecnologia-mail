@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Lexend } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { LanguageProvider } from "@/components/language-provider";
@@ -20,6 +20,16 @@ const geistMono = Geist_Mono({
 	variable: "--font-geist-mono",
 	subsets: ["latin"],
 });
+
+// Cor da barra de status no celular e no app instalado: a mesma do topo do webmail.
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#eef1f6" },
+		{ media: "(prefers-color-scheme: dark)", color: "#121726" },
+	],
+};
 
 export async function generateMetadata(): Promise<Metadata> {
 	const { appName } = await getHomeBranding();

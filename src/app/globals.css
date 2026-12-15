@@ -118,6 +118,25 @@ pre {
 	background: var(--v-stroke);
 }
 
+/* ── Celular ─────────────────────────────────────────────────────────────────
+   Botões da barra de leitura com área de toque de 40 px, e o botão flutuante Escrever some
+   enquanto a barra de resposta da mensagem aberta estiver na tela. */
+@media (max-width: 767px) {
+	.reading-toolbar button,
+	.thread-actions button {
+		min-width: 40px;
+		min-height: 40px;
+	}
+	.reading-toolbar svg,
+	.thread-actions svg {
+		width: 20px;
+		height: 20px;
+	}
+}
+body[data-reply-bar] .compose-fab {
+	display: none;
+}
+
 /* Botão Escrever: a peça mais clara da barra, para ser achado sem procurar. */
 .compose-button {
 	background-color: #ffffff;

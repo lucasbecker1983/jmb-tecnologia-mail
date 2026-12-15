@@ -868,12 +868,12 @@ export function ComposeForm({
 					trailing={
 						<>
 							{!showCc && (
-								<button type="button" className="rounded px-1 hover:text-neutral-800" onClick={() => setShowCc(true)}>
+								<button type="button" className="rounded px-1 hover:text-neutral-800 max-md:px-2.5 max-md:py-2" onClick={() => setShowCc(true)}>
 									{t("compose.cc")}
 								</button>
 							)}
 							{!showBcc && (
-								<button type="button" className="rounded px-1 hover:text-neutral-800" onClick={() => setShowBcc(true)}>
+								<button type="button" className="rounded px-1 hover:text-neutral-800 max-md:px-2.5 max-md:py-2" onClick={() => setShowBcc(true)}>
 									{t("compose.bcc")}
 								</button>
 							)}
@@ -927,9 +927,7 @@ export function ComposeForm({
 					footerContent={attachmentContent}
 					toolbarStart={
 						<div className="flex items-center max-md:contents">
-							<Button type="button" variant="secondary" size="sm" onClick={dismiss} className="md:hidden max-md:h-10 max-md:px-3.5 max-md:text-[15px]">
-								{t("common.cancel")}
-							</Button>
+							{/* No Cancel on phones: the sheet header's × already closes (and keeps the draft), and the extra button pushed Send off narrow screens. */}
 							<div className="flex items-center max-md:order-last max-md:ml-auto">
 								<Button
 									type="submit"
@@ -969,9 +967,9 @@ export function ComposeForm({
 									aria-label={t("compose.attachFiles")}
 									onClick={() => attachmentInput.current?.click()}
 									disabled={loading || loadingDraft}
-									className="rounded-md p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:pointer-events-none disabled:opacity-50 max-md:px-2"
+									className="rounded-md p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:pointer-events-none disabled:opacity-50 max-md:p-2.5"
 								>
-									<Paperclip className="h-4 w-4" />
+									<Paperclip className="h-4 w-4 max-md:h-5 max-md:w-5" />
 								</button>
 							</Tooltip>
 							<Tooltip label={trackOpens ? t("compose.trackOpensOn") : t("compose.trackOpensOff")}>
@@ -982,11 +980,11 @@ export function ComposeForm({
 									onClick={() => setTrackOpens(!trackOpens)}
 									disabled={loading || loadingDraft}
 									className={cn(
-										"rounded-md p-1.5 hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50 max-md:px-2",
+										"rounded-md p-1.5 hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50 max-md:p-2.5",
 										trackOpens ? "text-blue-600 hover:text-blue-700" : "text-neutral-500 hover:text-neutral-900",
 									)}
 								>
-									{trackOpens ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+									{trackOpens ? <Eye className="h-4 w-4 max-md:h-5 max-md:w-5" /> : <EyeOff className="h-4 w-4 max-md:h-5 max-md:w-5" />}
 								</button>
 							</Tooltip>
 							<Tooltip label={followUpDays ? t("followUp.remindOn", { when: t(followUpOptionKey(followUpDays)) }) : t("followUp.remindMe")}>
@@ -999,11 +997,11 @@ export function ComposeForm({
 											type="button"
 											aria-label={t("followUp.remindMe")}
 											className={cn(
-												"rounded-md p-1.5 hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50 max-md:px-2",
+												"rounded-md p-1.5 hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50 max-md:p-2.5",
 												followUpDays ? "text-amber-600 hover:text-amber-700" : "text-neutral-500 hover:text-neutral-900",
 											)}
 										>
-											<BellRing className="h-4 w-4" />
+											<BellRing className="h-4 w-4 max-md:h-5 max-md:w-5" />
 										</button>
 									}
 								/>
@@ -1015,9 +1013,9 @@ export function ComposeForm({
 									aria-label={t("compose.deleteDraft")}
 									onClick={() => void deleteDraftAndClose()}
 									disabled={loading || loadingDraft || deletingDraft}
-									className="rounded-md p-1.5 text-neutral-500 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-50 max-md:px-2"
+									className="rounded-md p-1.5 text-neutral-500 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-50 max-md:p-2.5"
 								>
-									<Trash2 className="h-4 w-4" />
+									<Trash2 className="h-4 w-4 max-md:h-5 max-md:w-5" />
 								</button>
 							</Tooltip>
 						</>

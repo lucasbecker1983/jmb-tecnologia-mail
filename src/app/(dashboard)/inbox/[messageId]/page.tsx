@@ -322,7 +322,7 @@ function MessageDetailContent({ messageId }: { messageId: string }) {
       : { month: "short", day: "2-digit", year: "numeric" });
   return (<ConversationNotesProvider key={message.threadId ?? message.id} messageId={message.id} emails={noteEmails}>
 
-    <div className={clsx("flex py-2 h-12 items-center px-2 border-b sticky top-0 bg-white z-40 gap-3", scrolled ? "border-neutral-200" : "border-transparent")}>
+    <div className={clsx("reading-toolbar flex py-2 h-12 items-center px-2 border-b sticky top-0 bg-white z-40 gap-3", scrolled ? "border-neutral-200" : "border-transparent")}>
       <MessageReadingHeaderButton assistantVisible={assistantVisible} />
       {/* <div className="min-w-0 flex-1" /> */}
       {/* <div className="flex items-center flex-row gap-6">
@@ -451,6 +451,7 @@ function MessageDetailContent({ messageId }: { messageId: string }) {
                 starOnly={!thread.messages.some((threadMessage) => threadMessage.id === message.id) || !thread.messages.some((threadMessage) => threadMessage.id !== message.id)}
                 detailsOpen={detailsOpen}
                 onToggleDetails={() => setDetailsOpen((open) => !open)}
+                mobileReplyBar={message.status !== "draft"}
               />
             </div>
           </div>
@@ -579,6 +580,8 @@ function MessageDetailContent({ messageId }: { messageId: string }) {
           if (!open) setPreviewAttachment(null);
         }}
       />
+      {/* Room for the phone reply bar, so the end of the message is not hidden behind it. */}
+      <div aria-hidden="true" className="h-20 md:hidden" />
     </div>
   </ConversationNotesProvider>
   );

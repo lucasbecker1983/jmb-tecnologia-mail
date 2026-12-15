@@ -7,7 +7,7 @@ import { useSidebar } from "@/components/sidebar-state";
 import { useAssistantOpen } from "@/components/agent/assistant-open-state";
 import { useMailSearch } from "@/components/mail-search/mail-search-context";
 import { useSelectedMailbox } from "@/components/mailbox-provider";
-import { useIsDesktop } from "@/components/sidebar-mobile-utils";
+import { useIsBelowDesktop, useIsDesktop } from "@/components/sidebar-mobile-utils";
 import { readColumnWidth, readInitialColumnWidth, saveColumnWidth } from "@/components/column-width-preferences";
 import { ResizeHandle } from "@/components/ui/resize-handle";
 import { BulkMessageActionBar } from "./bulk-message-action-bar";
@@ -42,6 +42,7 @@ export function MessageSplitLayout({
 	const { t } = useLanguage();
 	const { userId, setForcedMinimal } = useSidebar();
 	const isDesktop = useIsDesktop();
+	const belowDesktop = useIsBelowDesktop();
 	const assistantOpen = useAssistantOpen();
 	const listVisible = twoColumnReading && !assistantOpen && manualListVisible;
 	const detailPrefix = `${config.hrefPrefix}/`;
@@ -163,7 +164,7 @@ export function MessageSplitLayout({
 					)}
 				</div>
 				{selectedMessageId && (
-					<MessageListVisibilityContext.Provider value={{ visible: listVisible, toggle: () => { const visible = !manualListVisible; setManualListVisible(visible); saveMessageListVisible(visible); }, singleColumn: !twoColumnReading, backHref: config.hrefPrefix, backLabel: config.titleKey ? t(config.titleKey) : config.title }}>
+					<MessageListVisibilityContext.Provider value={{ visible: listVisible, toggle: () => { const visible = !manualListVisible; setManualListVisible(visible); saveMessageListVisible(visible); }, singleColumn: !twoColumnReading || belowDesktop, backHref: config.hrefPrefix, backLabel: config.titleKey ? t(config.titleKey) : config.title }}>
 						<MessageDetailNavigationProvider config={config} currentMessageId={selectedMessageId}>
 							<section className="min-h-0 min-w-0 overflow-hidden bg-white flex flex-col h-full">
 								{showBulkBar && (

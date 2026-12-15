@@ -205,12 +205,15 @@ function MessageListRowComponent({
 					setMessageDragData(event.dataTransfer, { messageIds: dragMessageIds ?? message.threadMessageIds ?? [message.id] });
 				}}
 			>
-				<Checkbox
-					checked={selected}
-					onChange={(event) => onSelectedChange(message.id, event.target.checked)}
-					className="mt-1 h-4 w-4 rounded border-neutral-300"
-					aria-label={t("list.selectFrom", { sender: party })}
-				/>
+				{/* The label is the whole left strip of the row, so a thumb that misses the box still selects instead of opening the message. */}
+				<label className="relative z-10 -my-3 -ml-4 flex cursor-pointer justify-center py-3 pl-4">
+					<Checkbox
+						checked={selected}
+						onChange={(event) => onSelectedChange(message.id, event.target.checked)}
+						className="mt-1 h-4 w-4 rounded border-neutral-300 max-md:h-5 max-md:w-5"
+						aria-label={t("list.selectFrom", { sender: party })}
+					/>
+				</label>
 				<Link
 					href={href}
 					onClick={config.folder === "drafts" ? undefined : onMessageNavigate}
@@ -232,7 +235,7 @@ function MessageListRowComponent({
 							)}
 							<NoteBadge count={message.noteCount} className="ml-2" />
 						</span>
-						<span className={clsx(unread ?"font-medium":"text-neutral-500","shrink-0 text-[11px]")}>
+						<span className={clsx(unread ?"font-medium":"text-neutral-500","shrink-0 text-xs")}>
 							<OpenedIndicator count={message.openCount} />
 							{message.scheduledAt ? formatScheduledSendTime(message.scheduledAt, t) : formatMessageListTimestamp(message.createdAt, todayKey)}
 						</span>
@@ -682,7 +685,7 @@ export function MessageFolderPage({
 							checked={allVisibleSelected}
 							disabled={messages.length === 0}
 							onChange={(event) => toggleAllVisible(event.target.checked)}
-							className="h-4 w-4 rounded border-neutral-300"
+							className="h-4 w-4 rounded border-neutral-300 max-md:h-5 max-md:w-5"
 							aria-label={t("list.selectAll")}
 						/>
 					</Tooltip>

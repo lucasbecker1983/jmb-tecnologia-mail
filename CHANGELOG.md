@@ -3,6 +3,19 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-1
+
+Webmail usável no celular e instalável como aplicativo (PWA).
+
+- **Voltar ao abrir um e-mail no celular.** Antes não havia como sair da mensagem: a seta de voltar só aparecia no computador. Agora ela aparece em toda tela menor que um computador, em todas as pastas, e volta sem deixar a mensagem no histórico (o gesto de voltar do celular não reabre o e-mail).
+- **Barra Responder / Responder a todos / Encaminhar** fixa no pé da mensagem aberta, no celular. O botão flutuante Escrever some enquanto ela está na tela, para não cobrir a resposta.
+- **Botões do tamanho do dedo:** os da barra da mensagem e os de cada e-mail têm 40 px de área de toque, e os ícones ficaram maiores. Nas caixinhas de seleção da lista, a área de toque passou a ser a faixa inteira à esquerda da linha, então errar a caixinha não abre o e-mail. Cc e Cco também ficaram maiores.
+- **Escrever no celular:** o botão Enviar não é mais cortado na beirada direita. Saiu o "Cancelar" duplicado (o × do topo já fecha e guarda o rascunho), e os ícones de anexo, rastreio, lembrete e lixeira ficaram maiores.
+- Data da lista em 12 px, no lugar de 11 px.
+- **Instalar aplicativo:** botão no menu lateral do celular. No Android, abre o aviso de instalação do navegador. No iPhone, mostra o passo a passo do Safari (Compartilhar → Adicionar à Tela de Início). O botão some depois de instalado e não aparece no computador.
+- **Tela "Sem conexão"** quando o aplicativo abre sem internet. Ela volta sozinha quando a conexão retorna. O service worker guarda só essa página: nenhum e-mail nem resposta da API fica salvo no aparelho.
+- Cor da barra de status do celular igual ao topo do webmail (clara ou azul-noite, conforme o tema do aparelho), e cores da tela de abertura do aplicativo no azul-noite do ícone.
+
 ## v2026.12.05-3
 
 - **Visual próprio, tirado do ícone do app.** A barra lateral (e-mail, Drive, Agenda e o menu do celular) ficou azul-noite, a cor de fundo do ícone, com texto claro. A pasta aberta é marcada pelo traço do envelope (azul → verde → violeta), o único lugar com o degradê além da barra de carregamento. O botão Escrever fica claro sobre o azul-noite.

@@ -1,6 +1,7 @@
 "use client";
 
-import { createElement, useState } from "react";
+import { createElement, useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { Ban, FileCode2, Forward, Info, Mail, MailOpen, MoreVertical, Note, Reply, ReplyAll, Star } from "@/components/icons";
 import { useCompose } from "@/components/compose/compose-context";
 import { MessageSourceDialog } from "@/components/messages/message-source-dialog";
@@ -25,6 +26,8 @@ import { useConversationNotes } from "./conversation-notes-context";
 import type { ThreadMessageActionsProps } from "./thread-message-actions-types";
 import type { ReplyMode } from "@/components/message-actions/types";
 
+const noopSubscribe = () => () => {};
+
 export function ThreadMessageActions({
 	message,
 	mailboxId,
@@ -33,6 +36,7 @@ export function ThreadMessageActions({
 	starOnly = false,
 	detailsOpen = false,
 	onToggleDetails,
+	mobileReplyBar = false,
 }: ThreadMessageActionsProps) {
 	const { t } = useLanguage();
 	const { openDraftComposer } = useCompose();
@@ -134,8 +138,38 @@ export function ThreadMessageActions({
 		}
 	}
 
+	// The phone reply bar is fixed to the screen bottom; a portal keeps it out of transformed
+	// ancestors (page transitions), and the body flag hides the floating Compose button meanwhile.
+	// False on the server and while hydrating (a portal needs document.body), true afterwards.
+	const replyBarReady = useSyncExternalStore(noopSubscribe, () => true, () => false);
+	useEffect(() => {
+		if (!mobileReplyBar) return;
+		document.body.dataset.replyBar = "true";
+		return () => { delete document.body.dataset.replyBar; };
+	}, [mobileReplyBar]);
+	const replyBarButton = "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 text-xs font-medium text-neutral-700 active:bg-neutral-100 disabled:opacity-50";
+
 	return (
-		<div className="flex items-center gap-0.5">
+		<div className="thread-actions flex items-center gap-0.5">
+			{mobileReplyBar && replyBarReady && createPortal(
+				<div className="mobile-reply-bar fixed inset-x-0 bottom-0 z-30 flex gap-1 border-t border-neutral-200 bg-white px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:hidden">
+					<button type="button" className={replyBarButton} disabled={pending} onClick={() => void onReply("reply")}>
+						<Reply className="h-5 w-5" />
+						{t("message.reply")}
+					</button>
+					{canReplyAll && (
+						<button type="button" className={replyBarButton} disabled={pending} onClick={() => void onReply("replyAll")}>
+							<ReplyAll className="h-5 w-5" />
+							{t("message.replyAll")}
+						</button>
+					)}
+					<button type="button" className={replyBarButton} disabled={pending} onClick={() => void onForward()}>
+						<Forward className="h-5 w-5" />
+						{t("message.forward")}
+					</button>
+				</div>,
+				document.body,
+			)}
 			{error && <span role="alert" className="mr-1 max-w-32 truncate text-xs text-red-600" title={error}>{error}</span>}
 			{onToggleDetails && (
 				<Tooltip label={t("message.details")}>

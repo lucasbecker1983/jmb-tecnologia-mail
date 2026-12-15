@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2340">
+<meta name="robots" content="noindex">
+<title>Sem conexão · JMB Mail</title>
+<style>
+	/* Página guardada pelo service worker; sem fontes nem arquivos externos, porque abre sem internet. */
+	:root { color-scheme: light dark; }
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; min-height: 100dvh; display: grid; place-items: center;
+		background: #1b2340; color: #eef1f7;
+		font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+		padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+	}
+	main { max-width: 340px; text-align: center; }
+	svg { width: 72px; height: 72px; }
+	h1 { font-size: 1.35rem; margin: 20px 0 8px; font-weight: 600; }
+	p { margin: 0; color: #b3bbcd; }
+	button {
+		margin-top: 28px; min-height: 48px; padding: 0 28px; border: 0; border-radius: 999px;
+		background: #ffffff; color: #1b2340; font: inherit; font-weight: 600; cursor: pointer;
+	}
+	button:focus-visible { outline: 3px solid #2f8fd8; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+	<svg viewBox="0 0 72 72" aria-hidden="true">
+		<defs><linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#2f8fd8"/><stop offset=".5" stop-color="#8cc63f"/><stop offset="1" stop-color="#a35ed8"/></linearGradient></defs>
+		<rect x="10" y="18" width="52" height="36" rx="7" fill="none" stroke="#fff" stroke-width="5"/>
+		<path d="M18 26 L36 40 L54 26" fill="none" stroke="url(#v)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+	</svg>
+	<h1>Sem conexão com a internet</h1>
+	<p>Seus e-mails continuam guardados no servidor. Quando a conexão voltar, toque em Tentar de novo.</p>
+	<button type="button" onclick="location.reload()">Tentar de novo</button>
+</main>
+<script>
+	// Volta sozinho quando a conexão retorna.
+	window.addEventListener("online", function () { location.reload(); });
+</script>
+</body>
+</html>

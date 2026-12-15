@@ -24,6 +24,14 @@ export function useIsMobile(): boolean {
 	return useMediaQuery(mobileQuery);
 }
 
+/**
+ * Below the desktop breakpoint the list is never beside the reader. False on the server and on
+ * the first render, so desktop never flashes the phone layout; phones switch right after hydration.
+ */
+export function useIsBelowDesktop(): boolean {
+	return useMediaQuery("(max-width: 1023px)");
+}
+
 /** Whether the split message list is actually rendered beside the reader. */
 export function useIsDesktop(): boolean {
 	return useMediaQuery(desktopQuery);

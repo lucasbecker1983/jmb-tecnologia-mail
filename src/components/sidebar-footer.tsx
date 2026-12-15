@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { APP_VERSION } from "@/lib/app-version";
+import { Download } from "@/components/icons";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { promptPwaInstall, usePwaInstall } from "./pwa-install-utils";
 import { useSidebar } from "./sidebar-state";
 import { useShortcuts } from "./shortcuts";
 import { Keyboard } from "@/components/icons";
@@ -15,11 +19,12 @@ export function SidebarFooter() {
 
   return (
     <div className="px-3 pt-3 flex flex-col gap-2">
+      <InstallAppButton />
       {shortcutsEnabled && !shortcutsPreferenceLoading && (
         <button
           type="button"
           onClick={openHelpModal}
-          className="flex items-center justify-between w-full px-2.5 py-1.5 text-xs text-neutral-500 hover:text-neutral-800 hover:bg-neutral-200/60 rounded-lg transition-colors"
+          className="max-md:hidden flex items-center justify-between w-full px-2.5 py-1.5 text-xs text-neutral-500 hover:text-neutral-800 hover:bg-neutral-200/60 rounded-lg transition-colors"
         >
           <span className="flex items-center gap-1.5">
             <Keyboard className="w-3.5 h-3.5 text-neutral-400" />
@@ -46,5 +51,42 @@ export function PoweredBy({ className = "px-1" }: { className?: string }) {
           JMB Tecnologia Mail v{APP_VERSION}
         </Link>
       </p>
+	);
+}
+
+/**
+ * Phone only: installs the webmail as an app. Android/Chrome opens the browser's own install
+ * prompt; on iPhone there is none, so the button explains the Safari Share menu instead.
+ * Hidden once installed, and on desktop (the browser's address bar offers install there).
+ */
+function InstallAppButton() {
+	const { t } = useLanguage();
+	const state = usePwaInstall();
+	const [iosHelpOpen, setIosHelpOpen] = useState(false);
+	if (state === "none") return null;
+	return (
+		<>
+			<button
+				type="button"
+				onClick={() => (state === "prompt" ? void promptPwaInstall() : setIosHelpOpen(true))}
+				className="flex min-h-11 w-full items-center gap-3 rounded-xl bg-neutral-100 px-3 text-sm font-medium text-neutral-800 hover:bg-neutral-200 md:hidden"
+			>
+				<Download className="h-5 w-5 shrink-0" />
+				{t("pwa.install")}
+			</button>
+			<Dialog open={iosHelpOpen} onOpenChange={setIosHelpOpen}>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>{t("pwa.iosTitle")}</DialogTitle>
+						<DialogDescription>{t("pwa.iosDescription")}</DialogDescription>
+					</DialogHeader>
+					<ol className="list-decimal space-y-2 pl-5 text-sm text-neutral-800">
+						<li>{t("pwa.iosStep1")}</li>
+						<li>{t("pwa.iosStep2")}</li>
+						<li>{t("pwa.iosStep3")}</li>
+					</ol>
+				</DialogContent>
+			</Dialog>
+		</>
 	);
 }

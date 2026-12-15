@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
 		start_url: "/inbox",
 		display: "standalone",
 		orientation: "portrait",
-		background_color: "#0e3554",
-		theme_color: "#ffffff",
+		background_color: "#1b2340",
+		theme_color: "#eef1f6",
 		categories: ["productivity", "business"],
 		icons: [
 			{ src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

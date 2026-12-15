@@ -17,7 +17,8 @@ export function MessageReadingHeaderButton({ assistantVisible }: MessageReadingH
 		: assistantVisible ? null : visible ? t("message.nav.hideList") : t("message.nav.showList");
 
 	function handleClick() {
-		if (singleColumn) router.push(backHref);
+		// Replace, so the phone back gesture after this does not reopen the message.
+		if (singleColumn) router.replace(backHref);
 		else toggle();
 	}
 
@@ -31,7 +32,7 @@ export function MessageReadingHeaderButton({ assistantVisible }: MessageReadingH
 				aria-label={label ?? t("message.nav.listUnavailable")}
 				aria-pressed={singleColumn ? undefined : visible}
 			>
-				{singleColumn ? <ArrowLeft size={16} /> : <Columns2 size={16} />}
+				{singleColumn ? <ArrowLeft size={20} /> : <Columns2 size={16} />}
 			</button>
 		</Tooltip>
 	);
