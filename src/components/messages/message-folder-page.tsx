@@ -707,7 +707,7 @@ export function MessageFolderPage({
 				</div>
 				{(selectedIds.length === 0 || compact) && (
 					<div className="flex items-center gap-2 text-neutral-500">
-						<span className="text-xs text-neutral-500 whitespace-nowrap">
+						<span className="text-xs text-neutral-500 whitespace-nowrap max-md:hidden">
 							{t("list.range", { start: pageRange.start, end: pageRange.end, total: pageRange.total })}
 						</span>
 						{compact && refreshButton}
@@ -757,7 +757,7 @@ export function MessageFolderPage({
 									aria-label={getEmptyFolderLabel(permanentDeleteFolder, t)}
 									disabled={emptyingFolder || isLoading || total === 0}
 									onClick={() => void emptyFolder()}
-									className="gap-1.5 text-xs font-medium text-red-600 hover:text-red-700"
+									className="gap-1.5 text-xs font-medium text-red-600 hover:text-red-700 max-md:hidden"
 								>
 									<Trash2 className="h-4 w-4" />
 									{!compact && <span className="max-md:hidden">{emptyingFolder ? t("list.emptying") : getEmptyFolderLabel(permanentDeleteFolder, t)}</span>}
@@ -770,6 +770,23 @@ export function MessageFolderPage({
 					</div>
 				)}
 			</div>
+
+			{/* Phone: the toolbar has no room for a labelled button, so Trash and Spam get Gmail's bar instead. */}
+			{permanentDeleteFolder && total > 0 && selectedIds.length === 0 && (
+				<div className="flex shrink-0 items-center gap-3 border-b border-neutral-200 bg-panel px-4 py-2 md:hidden">
+					<p className="min-w-0 flex-1 text-xs text-neutral-600">{t("list.emptyFolderHint")}</p>
+					<Button
+						type="button"
+						variant="ghost"
+						disabled={emptyingFolder || isLoading}
+						onClick={() => void emptyFolder()}
+						className="min-h-10 shrink-0 gap-2 rounded-full px-3 text-sm font-semibold text-red-600 hover:text-red-700"
+					>
+						<Trash2 className="h-4 w-4" />
+						{emptyingFolder ? t("list.emptying") : getEmptyFolderLabel(permanentDeleteFolder, t)}
+					</Button>
+				</div>
+			)}
 
 			{actionError && (
 				<p role="alert" className="shrink-0 border-b border-red-100 bg-red-50 px-6 py-2 text-sm font-medium text-red-700">

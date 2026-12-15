@@ -3,6 +3,12 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-4
+
+- **Esvaziar Lixeira no celular.** O botão já existia, mas no celular aparecia só como um ícone no fim de uma linha que passava da tela. Agora Lixeira e Spam têm uma faixa no topo com o botão "Esvaziar" escrito, no mesmo estilo do Gmail. No computador nada muda.
+- O contador "1 - 3 de 3" saiu do cabeçalho da lista no celular. Assim os botões dessa linha cabem na tela, inclusive com a fonte do aparelho aumentada.
+- A página Sobre ganhou a linha "Aplicativo", que mostra como a janela foi aberta (tela cheia ou navegador, instalado pelo Chrome ou não). Serve para descobrir, por um print, por que um celular mostra a barra do Chrome no aplicativo instalado.
+
 ## v2026.12.14-3
 
 - **Aviso de "Versão para computador" no celular.** Quando o navegador do celular está com essa opção ligada, o webmail aparece em miniatura e o Chrome só cria um atalho em vez de instalar. Agora o topo da caixa de entrada mostra um aviso grande explicando como desligar e reinstalar. O aviso só aparece em tela de toque quando a página está bem mais larga que a tela.

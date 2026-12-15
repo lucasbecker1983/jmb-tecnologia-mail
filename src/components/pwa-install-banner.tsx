@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Download, Smartphone, X } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -105,4 +105,25 @@ export function PwaInstallBanner() {
 			<IosInstallDialog open={iosHelpOpen} onOpenChange={setIosHelpOpen} />
 		</>
 	);
+}
+
+const noopSubscribe = () => () => {};
+
+/** How this window was opened, in plain technical words, for support ("standalone · WebAPK · SW"). */
+function appModeSnapshot(): string {
+	const modes = ["fullscreen", "standalone", "minimal-ui", "browser"];
+	const mode = modes.find((name) => window.matchMedia(`(display-mode: ${name})`).matches) ?? "?";
+	const parts = [mode];
+	if (document.referrer.startsWith("android-app://org.chromium.webapk")) parts.push("WebAPK");
+	else if (document.referrer.startsWith("android-app://")) parts.push(document.referrer.replace("android-app://", "").split("/")[0]);
+	if ((navigator as Navigator & { standalone?: boolean }).standalone) parts.push("iOS");
+	parts.push(navigator.serviceWorker?.controller ? "SW" : "sem SW");
+	parts.push(`${window.innerWidth}/${screen.width}px`);
+	return parts.join(" · ");
+}
+
+/** About page line: lets support see from a phone print whether it runs as an installed app. */
+export function AppModeValue() {
+	const value = useSyncExternalStore(noopSubscribe, appModeSnapshot, () => "");
+	return <dd className="font-mono text-xs text-neutral-900">{value}</dd>;
 }

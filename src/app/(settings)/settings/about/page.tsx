@@ -1,5 +1,6 @@
 import { getServerTranslator } from "@/lib/i18n/server";
 import { APP_VERSION } from "@/lib/app-version";
+import { AppModeValue } from "@/components/pwa-install-banner";
 
 /** Endereço público do código desta edição. É a oferta exigida pela AGPLv3 (seção 13): não remover. */
 const SOURCE_URL = "https://github.com/lucasbecker1983/jmb-tecnologia-mail";
@@ -20,6 +21,8 @@ export default async function AboutSettingsPage() {
 					<dd className="font-medium text-neutral-900">JMB Tecnologia Mail</dd>
 					<dt className="text-neutral-500">{t("settingsPage.about.version")}</dt>
 					<dd className="font-mono text-neutral-900">v{APP_VERSION}</dd>
+					<dt className="text-neutral-500">{t("settingsPage.about.appMode")}</dt>
+					<AppModeValue />
 					<dt className="text-neutral-500">{t("settingsPage.about.developedBy")}</dt>
 					<dd>
 						<a href="https://jmbtecnologia.com.br" target="_blank" rel="noreferrer" className="font-medium text-neutral-900 hover:underline">JMB Tecnologia</a>
