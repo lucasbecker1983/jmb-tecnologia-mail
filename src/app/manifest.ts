@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
 	return {
-		name: "JMB Tecnologia Mail",
+		name: "JMB Mail",
 		short_name: "JMB Mail",
 		description: "E-mail, agenda e arquivos da JMB Tecnologia.",
 		lang: "pt-BR",

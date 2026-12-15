@@ -3,6 +3,11 @@
 Versão própria (fork) do [Mailflare](https://github.com/hieunc229/mailflare), mantida pela JMB Tecnologia sob a licença AGPLv3.
 O histórico do projeto original fica na pasta `changelog/`.
 
+## v2026.12.14-7
+
+- **O produto agora se chama JMB Mail**, como o Gmail se chama Gmail. O nome mudou no aplicativo instalado (manifest), no rodapé, na página Sobre, nos textos das telas, no remetente dos e-mails do sistema e nas notificações. Continua "Desenvolvido por JMB Tecnologia".
+- Conferido no Chrome (com janela e perfil normal) nos três domínios: o webmail é reconhecido como aplicativo instalável, sem erros, e o navegador oferece "Instalar".
+
 ## v2026.12.14-6
 
 - **Ícone do aplicativo com o logotipo do JMB Mail** (o mesmo do topo do webmail). No Android e no iPhone, o logotipo ocupa o ícone inteiro, sem moldura dupla. A tela de abertura usa o azul-noite do logotipo.

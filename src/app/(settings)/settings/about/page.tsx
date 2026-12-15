@@ -18,7 +18,7 @@ export default async function AboutSettingsPage() {
 			<div className="space-y-4 rounded-3xl bg-white p-6 text-sm text-neutral-700">
 				<dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
 					<dt className="text-neutral-500">{t("settingsPage.about.product")}</dt>
-					<dd className="font-medium text-neutral-900">JMB Tecnologia Mail</dd>
+					<dd className="font-medium text-neutral-900">JMB Mail</dd>
 					<dt className="text-neutral-500">{t("settingsPage.about.version")}</dt>
 					<dd className="font-mono text-neutral-900">v{APP_VERSION}</dd>
 					<dt className="text-neutral-500">{t("settingsPage.about.appMode")}</dt>

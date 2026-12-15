@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Identidade JMB Tecnologia Mail ──────────────────────────────────────────
+/* ── Identidade JMB Mail ──────────────────────────────────────────
    Cores tiradas do ícone do app: o fundo azul-noite do ícone vira a barra lateral, e o traço do
    envelope (azul → verde → violeta) aparece num lugar só: a marca da pasta aberta (e a barra de
    carregamento). Os cinzas puxam levemente para o azul do ícone. As telas usam a paleta do

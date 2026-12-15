@@ -48,7 +48,7 @@ export function PoweredBy({ className = "px-1" }: { className?: string }) {
 	return (
       <p className={`${className} text-[11px] text-neutral-500`}>
         <Link href="/settings/about" className="hover:underline text-neutral-500">
-          JMB Tecnologia Mail v{APP_VERSION}
+          JMB Mail v{APP_VERSION}
         </Link>
       </p>
 	);

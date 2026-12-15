@@ -6,7 +6,7 @@ import { getLicenseEntitlements } from "@/lib/licenses/service";
 import { brandingCache } from "./cache-utils";
 
 export const APP_SETTINGS_ID = "default";
-export const DEFAULT_APP_NAME = "JMB Tecnologia Mail";
+export const DEFAULT_APP_NAME = "JMB Mail";
 // The database column still defaults to the upstream name; treat it as "not customized".
 const LEGACY_APP_NAME = "Mailflare";
 export const BRANDING_ICON_KEY = "branding/app-icon";

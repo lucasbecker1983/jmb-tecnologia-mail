@@ -54,9 +54,9 @@ export function PushNotificationSettings() {
 		!state.supported ||
 		(!state.configured && !state.subscribed) ||
 		(state.permission === "denied" && !state.subscribed);
-	let description = "Get new mail alerts even when JMB Tecnologia Mail is closed.";
-	if (!state.supported) description = "This browser does not support Web Push for JMB Tecnologia Mail.";
-	else if (!state.configured) description = "Web Push has not been configured on this JMB Tecnologia Mail server.";
+	let description = "Get new mail alerts even when JMB Mail is closed.";
+	if (!state.supported) description = "This browser does not support Web Push for JMB Mail.";
+	else if (!state.configured) description = "Web Push has not been configured on this JMB Mail server.";
 	else if (state.permission === "denied") description = "Notifications are blocked in your browser settings.";
 
 	return (
